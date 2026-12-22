@@ -59,3 +59,11 @@ def test_gerador_repete_os_mesmos_dados(t):
     novo = gerar.gerar()
     assert [list(map(str, x)) for x in novo["dim_tempo"]] == [list(map(str, x)) for x in t["dim_tempo"]]
     assert all(novo[k] == t[k] for k in MODELO if k != "dim_tempo")
+
+
+def test_conexoes_json_igual_ao_modelo():
+    import json
+    con = json.loads((c.AQUI / "conexoes.json").read_text(encoding="utf-8"))
+    assert set(con["tabelas"]) == set(MODELO)
+    assert all((c.AQUI / f).is_file() for f in con["tabelas"].values())
+    assert [(r["de"], r["para"].split(".")[0]) for r in con["relacoes"]] == [(f"{a}.{b}", r) for a, b, r in c.fks()]

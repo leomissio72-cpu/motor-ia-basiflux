@@ -1,11 +1,13 @@
-"""Gera os dados fictícios (sempre os mesmos, seed 42), a planilha e a tela.
+"""Monta a planilha, o schema, o conexoes.json e a tela a partir de dados/*.csv.
 
-    python gerar.py
+    python gerar.py            usa os CSV como estão, sem alterar nenhum
+    python gerar.py --zerar    refaz os CSV fictícios (seed 42) e apaga edições feitas neles
 """
 import csv
 import json
 import math
 import random
+import sys
 from base64 import b64encode
 from datetime import date, timedelta
 from pathlib import Path
@@ -15,6 +17,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
 
 from modelo import MODELO, colunas, ddl, fks
+from testar_conexoes import ler_csv
 
 AQUI = Path(__file__).parent
 R = random.Random(42)
@@ -275,16 +278,28 @@ def planilha(t, destino):
 
 
 def main():
-    t = gerar()
+    pasta = AQUI / "dados"
+    refaz = "--zerar" in sys.argv or not pasta.exists()
+    if refaz:
+        t = gerar()
+    else:
+        t = ler_csv()
+        for x in t["dim_tempo"]:
+            x[1] = date.fromisoformat(x[1])
     (AQUI / "schema.sql").write_text(ddl(), encoding="utf-8")
-    (AQUI / "dados").mkdir(exist_ok=True)
-    for tab, linhas in t.items():
+    pasta.mkdir(exist_ok=True)
+    for tab, linhas in t.items() if refaz else ():
         with open(AQUI / "dados" / f"{tab}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(colunas(tab))
             w.writerows(linhas)
     planilha(t, AQUI / "planilha_teste.xlsx")
-    carga = {"modelo": {k: {"desc": d, "pk": pk, "cols": [dict(zip(("nome", "tipo", "fk", "nulo"), c)) for c in cols]}
+    conexoes = {
+        "repositorio": "leomissio72-cpu/motor-ia-basiflux", "branch": "main", "pasta": "laboratorio",
+        "tabelas": {k: f"dados/{k}.csv" for k in MODELO},
+        "relacoes": [{"de": f"{a}.{b}", "para": f"{r}.{MODELO[r][1][0]}"} for a, b, r in fks()]}
+    (AQUI / "conexoes.json").write_text(json.dumps(conexoes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    carga = {"conexoes": conexoes, "modelo": {k: {"desc": d, "pk": pk, "cols": [dict(zip(("nome", "tipo", "fk", "nulo"), c)) for c in cols]}
                         for k, (d, pk, cols) in MODELO.items()}, "dados": t}
     js = json.dumps(carga, ensure_ascii=False, separators=(",", ":"), default=str).replace("<", "\\u003c")
     html = (AQUI / "tela.html").read_text(encoding="utf-8")

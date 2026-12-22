@@ -1,0 +1,102 @@
+{
+  "repositorio": "leomissio72-cpu/motor-ia-basiflux",
+  "branch": "main",
+  "pasta": "laboratorio",
+  "tabelas": {
+    "dim_tempo": "dados/dim_tempo.csv",
+    "dim_unidade": "dados/dim_unidade.csv",
+    "dim_convenio": "dados/dim_convenio.csv",
+    "dim_cid": "dados/dim_cid.csv",
+    "dim_medico": "dados/dim_medico.csv",
+    "dim_paciente": "dados/dim_paciente.csv",
+    "dim_item": "dados/dim_item.csv",
+    "fact_internacao": "dados/fact_internacao.csv",
+    "fact_censo_diario": "dados/fact_censo_diario.csv",
+    "fact_custo": "dados/fact_custo.csv",
+    "fact_atendimento_ps": "dados/fact_atendimento_ps.csv",
+    "fact_cirurgia": "dados/fact_cirurgia.csv",
+    "fact_estoque_mensal": "dados/fact_estoque_mensal.csv"
+  },
+  "relacoes": [
+    {
+      "de": "fact_internacao.sk_paciente",
+      "para": "dim_paciente.sk_paciente"
+    },
+    {
+      "de": "fact_internacao.sk_unidade",
+      "para": "dim_unidade.sk_unidade"
+    },
+    {
+      "de": "fact_internacao.sk_convenio",
+      "para": "dim_convenio.sk_convenio"
+    },
+    {
+      "de": "fact_internacao.sk_cid",
+      "para": "dim_cid.sk_cid"
+    },
+    {
+      "de": "fact_internacao.sk_medico",
+      "para": "dim_medico.sk_medico"
+    },
+    {
+      "de": "fact_internacao.sk_tempo_entrada",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_internacao.sk_tempo_alta",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_censo_diario.sk_tempo",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_censo_diario.sk_unidade",
+      "para": "dim_unidade.sk_unidade"
+    },
+    {
+      "de": "fact_custo.sk_tempo",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_custo.sk_unidade",
+      "para": "dim_unidade.sk_unidade"
+    },
+    {
+      "de": "fact_atendimento_ps.sk_tempo",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_atendimento_ps.sk_paciente",
+      "para": "dim_paciente.sk_paciente"
+    },
+    {
+      "de": "fact_atendimento_ps.sk_convenio",
+      "para": "dim_convenio.sk_convenio"
+    },
+    {
+      "de": "fact_atendimento_ps.sk_cid",
+      "para": "dim_cid.sk_cid"
+    },
+    {
+      "de": "fact_cirurgia.sk_internacao",
+      "para": "fact_internacao.sk_internacao"
+    },
+    {
+      "de": "fact_cirurgia.sk_tempo",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_cirurgia.sk_medico",
+      "para": "dim_medico.sk_medico"
+    },
+    {
+      "de": "fact_estoque_mensal.sk_tempo",
+      "para": "dim_tempo.sk_tempo"
+    },
+    {
+      "de": "fact_estoque_mensal.sk_item",
+      "para": "dim_item.sk_item"
+    }
+  ]
+}

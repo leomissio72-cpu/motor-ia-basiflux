@@ -11,6 +11,21 @@ Foi montado a partir do handoff e **não é o código original do motor**. Fica 
 
 A planilha carregada vale até recarregar a página. O arquivo é lido no navegador e não é enviado.
 
+## Mudar os dados pelo GitHub
+
+Edite um arquivo de `dados/` no GitHub, na branch `main`. O site publicado lê os CSV ao abrir, então a
+mudança aparece em alguns minutos. Se um arquivo ficar com erro, a tela avisa qual é e usa a cópia embutida.
+A `planilha_teste.xlsx` não muda sozinha: rode `python laboratorio/gerar.py`.
+`python laboratorio/gerar.py --zerar` refaz os dados fictícios e **apaga** as edições.
+
+O repositório é público: não coloque dados reais de pacientes.
+
+## Chat
+
+Responde sobre 18 indicadores por unidade, mês, convênio, risco ou item, com cálculo direto das tabelas.
+Funciona por regras, **sem inteligência artificial**: quando não entende, diz que não entendeu.
+As perguntas ficam guardadas só no navegador de quem usa.
+
 ## Arquivos
 
 | Arquivo | Para que serve |
@@ -20,8 +35,9 @@ A planilha carregada vale até recarregar a página. O arquivo é lido no navega
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
 | `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |
 | `fonte.woff2` | Fonte Atkinson Hyperlegible Next, licença OFL em `fonte-LICENSE.txt` |
+| `conexoes.json` | Onde está cada tabela e as 20 ligações entre elas. A tela lê este arquivo |
 | `modelo.py` | Definição das tabelas e chaves |
-| `gerar.py` | Recria tudo (depois, abra e salve a planilha para calcular as fórmulas) |
+| `gerar.py` | Refaz planilha e tela a partir dos CSV, sem alterá-los (depois, abra e salve a planilha para calcular as fórmulas) |
 | `testar_conexoes.py` | Compara Excel, CSV (DuckDB) e SQLite |
 
 ## Testes

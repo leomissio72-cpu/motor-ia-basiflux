@@ -98,6 +98,17 @@ button.tab:hover{border-color:var(--serie)}
 #soltar.sobre{border-color:var(--serie)}
 .aviso{background:var(--aviso);padding:14px 18px;border-radius:8px;margin-top:18px}
 .ok{color:var(--ok);font-weight:650}.erro{color:var(--erro);font-weight:650}
+.titulo-chat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
+#chat{max-width:820px;margin:auto}
+#vazio{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.chips .acao{text-align:left}
+#conversa{display:grid;gap:14px;margin-top:22px}
+.perg{justify-self:end;max-width:85%;background:var(--noite);color:var(--claro);padding:11px 18px;border-radius:18px 18px 4px 18px;overflow-wrap:anywhere;scroll-margin-top:16px}
+.resp{background:var(--folha);border-radius:4px 18px 18px 18px;padding:18px 22px;min-width:0}
+.resp .frase{font-size:1.12rem;font-weight:650;line-height:1.4}.graf{margin:16px 0 0}.resp .rolar{margin-top:12px}.resp .sub{margin-top:10px}
+#f-chat{position:sticky;bottom:0;display:flex;gap:10px;padding:16px 0;margin-top:16px;background:var(--fundo)}
+#pergunta{flex:1;min-width:0;min-height:50px;padding:8px 16px;border:1px solid var(--tinta2);border-radius:8px;background:var(--folha)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1000px){.planta{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.nums div:nth-child(4){border:0}}
 @media(max-width:760px){.largo{padding-left:16px;padding-right:16px}nav{width:100%}nav button{flex:1;padding:8px 6px;font-size:.95rem}
 #alas{gap:8px}.ala{flex:1 1 100%!important;padding:12px 14px}.cama{width:14px;height:19px;border-radius:3px;}.camas{gap:4px}
@@ -114,8 +125,9 @@ button.tab:hover{border-color:var(--serie)}
       <p class="sub">Dados fictícios para teste. <span id="fonte"></span></p></div>
     <nav role="tablist" aria-label="Seções">
       <button role="tab" id="a-painel" aria-controls="painel" aria-selected="true">Painel</button>
-      <button role="tab" id="a-modelo" aria-controls="modelo" aria-selected="false" tabindex="-1">Fato e dimensão</button>
+      <button role="tab" id="a-modelo" aria-controls="modelo" aria-selected="false" tabindex="-1">Tabelas</button>
       <button role="tab" id="a-conexoes" aria-controls="conexoes" aria-selected="false" tabindex="-1">Conexões</button>
+      <button role="tab" id="a-chat" aria-controls="chat" aria-selected="false" tabindex="-1">Chat</button>
     </nav>
   </div>
   <div class="planta largo" id="planta">
@@ -154,13 +166,19 @@ button.tab:hover{border-color:var(--serie)}
   </section>
 
   <section id="modelo" role="tabpanel" aria-labelledby="a-modelo" hidden>
-    <div class="filtros"><label>Tabela fato<select id="f-fato"></select></label></div>
+    <h2>Fato e dimensão</h2>
+    <div class="filtros" style="margin-top:14px"><label>Tabela fato<select id="f-fato"></select></label></div>
     <p class="sub">As linhas ligam cada chave do fato à sua dimensão. Toque em uma tabela para ver os dados.</p>
     <div class="modelo" id="estrela"></div>
     <div class="folha" style="margin-top:22px"><h3 id="t-nome"></h3><p class="sub" id="t-sub"></p><div class="rolar" id="t-linhas" tabindex="0"></div></div>
   </section>
 
   <section id="conexoes" role="tabpanel" aria-labelledby="a-conexoes" hidden>
+    <h2>Tabelas no GitHub</h2>
+    <p>A ferramenta lê estes arquivos toda vez que abre. Para mudar um dado, edite o CSV no GitHub. As ligações entre as tabelas ficam em <a id="gh-lig" target="_blank" rel="noopener">conexoes.json</a>.</p>
+    <p id="gh-estado" role="status"></p>
+    <div class="conexao"><button class="acao" id="b-reler" type="button">Ler de novo do GitHub</button></div>
+    <div class="folha rolar" style="margin-top:14px" id="gh-tabelas" tabindex="0"></div>
     <h2>Conectar uma planilha</h2>
     <p>Abra a <a href="planilha_teste.xlsx" download>planilha de teste</a>, edite e traga de volta. Também aceita CSV com o nome da tabela, como fact_custo.csv. O arquivo é lido só neste navegador e não é enviado a lugar nenhum.</p>
     <div id="soltar">
@@ -173,9 +191,21 @@ button.tab:hover{border-color:var(--serie)}
     <p id="resumo" role="status"></p>
     <div class="conexao">
       <button class="acao" id="b-erro">Simular um erro de chave</button>
-      <button class="acao" id="b-volta">Restaurar dados de teste</button>
+      <button class="acao" id="b-volta">Voltar aos dados do GitHub</button>
     </div>
     <div class="folha rolar" style="margin-top:14px;max-height:none" id="testes"></div>
+  </section>
+
+  <section id="chat" role="tabpanel" aria-labelledby="a-chat" hidden>
+    <div class="titulo-chat"><h2>Pergunte aos dados</h2><button class="acao" id="b-limpar" type="button" hidden>Limpar conversa</button></div>
+    <p class="sub">As respostas são calculadas das tabelas, por regras. Este chat ainda não usa inteligência artificial.</p>
+    <div id="vazio"><p>Comece por um exemplo:</p><div id="exemplos"></div></div>
+    <div id="conversa" role="log" aria-live="polite" aria-label="Conversa"></div>
+    <form id="f-chat" autocomplete="off">
+      <label for="pergunta" class="so-leitor">Sua pergunta</label>
+      <input id="pergunta" maxlength="300" placeholder="Ex.: ocupação da maternidade em junho">
+      <button class="acao forte" type="submit">Perguntar</button>
+    </form>
   </section>
 </main>
 <div id="dica" hidden></div>
@@ -183,7 +213,7 @@ button.tab:hover{border-color:var(--serie)}
 <script>
 'use strict';
 const CARGA = JSON.parse(document.getElementById('carga').textContent), MODELO = CARGA.modelo;
-let D = CARGA.dados, fonteAtual = 'planilha de teste', alterado = false;
+let D = CARGA.dados, fonteAtual = 'cópia embutida na página', alterado = false;
 const $ = id => document.getElementById(id);
 const col = (t, c) => MODELO[t].cols.findIndex(x => x.nome === c);
 const nf = (v, d = 0) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -225,17 +255,18 @@ const verTabela = (cab, linhas) => el('details', {}, el('summary', {}, 'Ver em t
 
 /* gráficos */
 function barras(id, itens, fmt, cab) {
-  const w = $(id).clientWidth || 480, rot = Math.min(Math.max(...itens.map(i => i.n.length)) * 7.7 + 14, w * .56), h = 34, max = Math.max(...itens.map(i => i.v || 0), 1e-9);
+  const caixa = typeof id === 'string' ? $(id) : id, val = i => i.t || (i.v == null ? 'sem dados' : fmt(i.v));
+  const w = caixa.clientWidth || 480, rot = Math.min(Math.max(...itens.map(i => i.n.length)) * 7.7 + 14, w * .56), h = 34, max = Math.max(...itens.map(i => i.v || 0), 1e-9), larg = Math.max(...itens.map(i => val(i).length)) * 8.4 + 18;
   const s = sv('svg', {viewBox: `0 0 ${w} ${itens.length * h + 8}`, height: itens.length * h + 8, role: 'img', 'aria-label': cab.join(' por ')});
   itens.forEach((it, i) => {
-    const y = i * h + 8, L = Math.max(0, (w - rot - 75) * (it.v || 0) / max), r = Math.min(4, L / 2);
+    const y = i * h + 8, L = Math.max(0, (w - rot - larg) * (it.v || 0) / max), r = Math.min(4, L / 2);
     s.append(sv('text', {x: 0, y: y + 15}, it.n));
     if (L > 0) s.append(sv('path', {fill: 'var(--serie)', d: `M${rot} ${y}h${L - r}q${r} 0 ${r} ${r}v${20 - 2 * r}q0 ${r} ${-r} ${r}h${r - L}z`}));
-    s.append(sv('text', {x: rot + L + 8, y: y + 15, class: 'forte'}, it.v == null ? 'sem dados' : fmt(it.v)));
+    s.append(sv('text', {x: rot + L + 8, y: y + 15, class: 'forte'}, val(it)));
     const alvo = sv('rect', {x: 0, y: y - 6, width: w, height: h, fill: 'transparent'});
-    dica(alvo, `${it.n}: ${it.v == null ? 'sem dados' : fmt(it.v)}`); s.append(alvo);
+    dica(alvo, `${it.n}: ${val(it)}`); s.append(alvo);
   });
-  $(id).replaceChildren(s, verTabela(cab, itens.map(i => [i.n, i.v == null ? 'sem dados' : fmt(i.v)])));
+  caixa.replaceChildren(s, verTabela(cab, itens.map(i => [i.n, val(i)])));
 }
 /* minilinha dos indicadores: só a forma do período, sem escala */
 function mini(vs) {
@@ -495,13 +526,13 @@ function testes() {
 function tudo() {
   parar();
   $('fonte').textContent = `Fonte atual: ${fonteAtual}.`; $('b-volta').disabled = !alterado;
-  preparar(); periodo(); painel(); abrir(aberta); testes();
+  preparar(); periodo(); painel(); abrir(aberta); testes(); listar();
 }
 const abas = [...document.querySelectorAll('nav button')];
 function ir(b) {
   parar(); $('planta').hidden = b.id !== 'a-painel';
   for (const x of abas) { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !s; }
-  if (b.id === 'a-painel') painel(); if (b.id === 'a-modelo') estrela();
+  if (b.id === 'a-painel') painel(); if (b.id === 'a-modelo') estrela(); if (b.id === 'a-chat') abrirChat();
 }
 abas.forEach((b, i) => { b.onclick = () => ir(b); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = abas[(i + d + abas.length) % abas.length]; n.focus(); ir(n); } }; });
 let filme = null;
@@ -524,9 +555,215 @@ S.ondragover = e => { e.preventDefault(); S.classList.add('sobre'); };
 S.ondragleave = () => S.classList.remove('sobre');
 S.ondrop = e => { e.preventDefault(); S.classList.remove('sobre'); conectar([...e.dataTransfer.files]); };
 $('b-erro').onclick = () => { D = {...D, fact_internacao: D.fact_internacao.map((l, i) => i ? l : l.with(2, 99))}; fonteAtual = 'dados com erro simulado'; alterado = true; $('msg').textContent = ''; tudo(); };
-$('b-volta').onclick = () => { D = CARGA.dados; fonteAtual = 'planilha de teste'; alterado = false; $('msg').textContent = ''; tudo(); };
-let espera; addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { if (!$('painel').hidden) painel(); if (!$('modelo').hidden) estrela(); }, 120); });
+$('b-volta').onclick = () => { D = BASE; fonteAtual = fonteBase; alterado = false; $('msg').textContent = ''; tudo(); };
+let espera; addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { if (!$('painel').hidden) painel(); if (!$('modelo').hidden) estrela(); redesenharChat(); }, 120); });
+/* chat: interpreta a pergunta por regras e calcula com os mesmos dados do painel. Não usa IA. */
+const limpo = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const R$ = v => 'R$ ' + nf(v), FATOS = {
+  censo: {t: 'fact_censo_diario', dia: 0, unidade: 1}, alta: {t: 'fact_internacao', dia: 7, unidade: 2, convenio: 3},
+  entrada: {t: 'fact_internacao', dia: 6, unidade: 2, convenio: 3},
+  custo: {t: 'fact_custo', dia: 0, unidade: 1}, ps: {t: 'fact_atendimento_ps', dia: 1, convenio: 3, risco: 5},
+  cirurgia: {t: 'fact_cirurgia', dia: 2, unidade: l => (unInt().get(l[1]))}, estoque: {t: 'fact_estoque_mensal', dia: 0, item: 1}};
+let cacheInt = null;
+function unInt() { if (!cacheInt || cacheInt.d !== D.fact_internacao) cacheInt = {d: D.fact_internacao, m: new Map(D.fact_internacao.map(x => [x[0], x[2]]))}; return cacheInt.m; }
+function linhasDe(nome, f) {
+  const F = FATOS[nome], a = f.ini * 100 + 1, b = f.fim * 100 + 31, ds = ['unidade', 'convenio', 'risco', 'item'].filter(d => f[d] != null);
+  return D[F.t].filter(l => l[F.dia] != null && l[F.dia] >= a && l[F.dia] <= b && ds.every(d => (typeof F[d] === 'function' ? F[d](l) : l[F[d]]) === f[d]));
+}
+const custoItem = () => new Map(D.dim_item.map(i => [i[0], i[3]]));
+function voltas(altas) {
+  const ent = new Map(); for (const x of D.fact_internacao) (ent.get(x[1]) || ent.set(x[1], []).get(x[1])).push(x);
+  return altas.filter(x => ent.get(x[1]).some(y => y[0] !== x[0] && y[6] >= x[7] && nDia(y[6]) - nDia(x[7]) <= 30)).length;
+}
+const diasNo = f => dias.filter(d => d >= f.ini * 100 + 1 && d <= f.fim * 100 + 31).length;
+const taxaDe = (n, d) => ({n, d, v: razao(n, d), oculto: n > 0 && n < 3}), conta = n => ({v: n, oculto: n > 0 && n < 3});
+/* a ordem importa: o primeiro que combinar com a pergunta vence */
+const IND = [
+  {id: 'custo_pd', re: /custo (medio )?(por|do|de) (paciente|dia|diaria)|custo medio|diaria|gasto por (paciente|dia)/, n: 'Custo por paciente-dia', fmt: R$, dims: ['unidade', 'mes'], tb: 'fact_custo, fact_censo_diario',
+    regra: 'custo total dividido por pacientes-dia', f: f => { const n = soma(linhasDe('custo', f), l => l[3]), d = soma(linhasDe('censo', f), l => l[2]); return {v: razao(n, d), det: `${R$(n)} em ${nf(d)} pacientes-dia`}; }},
+  {id: 'consumo', re: /consum/, n: 'Consumo de estoque', fmt: R$, dims: ['item', 'mes'], tb: 'fact_estoque_mensal, dim_item', regra: 'quantidade consumida vezes o custo unitário', f: f => { const c = custoItem(); return {v: soma(linhasDe('estoque', f), l => l[4] * (c.get(l[1]) || 0))}; }},
+  {id: 'perdas', re: /perda|vencid|vencimento|desperdici/, n: 'Perda por vencimento', fmt: R$, dims: ['item', 'mes'], tb: 'fact_estoque_mensal, dim_item', regra: 'quantidade perdida vezes o custo unitário', f: f => { const c = custoItem(); return {v: soma(linhasDe('estoque', f), l => l[5] * (c.get(l[1]) || 0))}; }},
+  {id: 'cobertura', re: /cobertura|estoque dura/, n: 'Cobertura de estoque', fmt: v => nf(v, 1) + ' dias', dims: ['item', 'mes'], tb: 'fact_estoque_mensal, dim_item', regra: 'saldo do último mês dividido pelo consumo médio por dia, em valor',
+    f: f => { const c = custoItem(), ls = linhasDe('estoque', f), u = Math.max(...ls.map(l => l[0])), s = soma(ls.filter(l => l[0] === u), l => l[6] * (c.get(l[1]) || 0)); return {v: razao(s, soma(ls, l => l[4] * (c.get(l[1]) || 0)) / diasNo(f))}; }},
+  {id: 'ruptura', re: /ruptura|falta|em falta|estoque/, n: 'Ruptura de estoque', fmt: v => nf(v) + ' dias em falta', dims: ['item', 'mes'], tb: 'fact_estoque_mensal', regra: 'soma dos dias em que cada item ficou em falta', f: f => ({v: soma(linhasDe('estoque', f), l => l[7])})},
+  {id: 'canceladas', re: /cancel/, n: 'Cancelamento de cirurgias', fmt: pct, dims: ['unidade', 'mes'], tb: 'fact_cirurgia, fact_internacao', regra: 'cirurgias canceladas divididas pelas agendadas', un: ['canceladas', 'cirurgias agendadas'], f: f => { const l = linhasDe('cirurgia', f); return taxaDe(l.filter(x => x[6]).length, l.length); }},
+  {id: 'cirurgias', re: /cirurgias|operac(ao|oes)|procedimentos? cirurgic/, n: 'Cirurgias realizadas', fmt: v => nf(v), dims: ['unidade', 'mes'], tb: 'fact_cirurgia, fact_internacao', regra: 'cirurgias agendadas menos as canceladas', f: f => ({v: linhasDe('cirurgia', f).filter(x => !x[6]).length})},
+  {id: 'espera', re: /espera|demora/, n: 'Espera média no pronto-socorro', fmt: v => nf(v) + ' min', dims: ['risco', 'mes', 'convenio'], tb: 'fact_atendimento_ps', regra: 'média dos minutos de espera por atendimento', f: f => { const l = linhasDe('ps', f); return {v: razao(soma(l, x => x[6]), l.length), det: `${nf(l.length)} atendimentos`}; }},
+  {id: 'ps', re: /pronto socorro|atendimentos?|emergencia|\bps\b/, n: 'Atendimentos no pronto-socorro', fmt: v => nf(v), dims: ['risco', 'mes', 'convenio'], tb: 'fact_atendimento_ps', regra: 'contagem de atendimentos', f: f => ({v: linhasDe('ps', f).length})},
+  {id: 'reinternacao', re: /reintern|readmiss|voltaram/, n: 'Reinternação em 30 dias', fmt: pct, dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'saídas seguidas de nova entrada do mesmo paciente em até 30 dias, divididas por todas as saídas', un: ['reinternações', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(voltas(l), l.length); }},
+  {id: 'mortalidade', re: /mortalidade/, n: 'Mortalidade', fmt: pct, dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'óbitos divididos por saídas, sem ajuste de risco', un: ['óbitos', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(l.filter(x => x[8] === 'Óbito').length, l.length); }},
+  {id: 'obitos', re: /obitos?|mortes?|morreram|falec/, n: 'Óbitos', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'saídas com tipo de alta Óbito', f: f => conta(linhasDe('alta', f).filter(x => x[8] === 'Óbito').length)},
+  {id: 'permanencia', re: /permanencia|tempo (medio )?(de )?intern|dias internad|quanto tempo/, n: 'Permanência média', fmt: v => nf(v, 1) + ' dias', dims: ['unidade', 'mes'], tb: 'fact_censo_diario, fact_internacao', regra: 'pacientes-dia divididos por saídas', f: f => { const n = soma(linhasDe('censo', f), l => l[2]), d = linhasDe('alta', f).length; return {v: razao(n, d), det: `${nf(n)} pacientes-dia e ${nf(d)} saídas`}; }},
+  {id: 'ocupacao', re: /ocupa|lotac|lotad|cheia|leitos?/, n: 'Ocupação', fmt: pct, dims: ['unidade', 'mes'], tb: 'fact_censo_diario', regra: 'pacientes-dia divididos por leitos-dia', f: f => { const l = linhasDe('censo', f), n = soma(l, x => x[2]), d = soma(l, x => x[3]); return {v: razao(n, d), det: `${nf(n)} pacientes-dia em ${nf(d)} leitos-dia`}; }},
+  {id: 'pacientes_dia', re: /pacientes? dia/, n: 'Pacientes-dia', fmt: v => nf(v), dims: ['unidade', 'mes'], tb: 'fact_censo_diario', regra: 'soma dos pacientes presentes à meia-noite', f: f => ({v: soma(linhasDe('censo', f), l => l[2])})},
+  {id: 'custo', re: /custos?|gastos?|gastou|despesas?/, n: 'Custo total', fmt: R$, dims: ['unidade', 'mes'], tb: 'fact_custo', regra: 'soma dos custos lançados', f: f => ({v: soma(linhasDe('custo', f), l => l[3])})},
+  {id: 'internacoes', re: /internac|internad|admiss|entradas?/, n: 'Internações', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'entradas de pacientes no período', f: f => ({v: linhasDe('entrada', f).length})},
+  {id: 'saidas', re: /saidas?|altas?\b|pacientes/, n: 'Saídas', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'internações encerradas no período, incluindo óbitos e transferências', f: f => ({v: linhasDe('alta', f).length})},
+];
+const DIMS = {unidade: /\b(unidades?|setor(es)?|alas?)\b/, mes: /\b(por mes|cada mes|mes a mes|qual (o )?mes|que mes|mes com|mes teve|quais meses|em que mes|mensal|meses|evolucao|tendencia|ao longo)\b/, convenio: /\b(convenios?|operadoras?|planos?|fonte pagadora)\b/,
+  risco: /\b(riscos?|classificacao|cor|cores)\b/, item: /\b(itens|item|materia(l|is)|medicamentos?|remedios?|produtos?|insumos?)\b/};
+const DNOME = {unidade: 'unidade', mes: 'mês', convenio: 'convênio', risco: 'risco', item: 'item'};
+const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|cid|diagnosticos?|doencas?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
+const VOCAB = ('ocupacao permanencia mortalidade reinternacao reinternacoes internacao internacoes custo custos paciente pacientes media medio medica medico medicos unidade unidades convenio convenios ' +
+  'saidas altas obitos cirurgias cirurgia cirurgica canceladas espera atendimento atendimentos socorro pronto estoque ruptura falta faltou consumo consumiu perdas cobertura risco itens material medicamento ' +
+  'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda leitos quantos quantas ' + MESES.join(' ')).split(' ');
+function distancia(a, b) {
+  let p = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; }
+  return p[b.length];
+}
+/* corrige erro de digitação só quando uma única palavra conhecida está perto */
+function corrigir(q) {
+  const voc = new Set(VOCAB); for (const [t, c] of [['dim_unidade', 1], ['dim_convenio', 1], ['dim_item', 1]]) for (const l of D[t]) limpo(l[c]).split(' ').forEach(p => voc.add(p));
+  return q.split(' ').map(p => {
+    if (p.length < 5 || voc.has(p) || /\d/.test(p) || FORA.test(p) || IND.some(i => i.re.test(p))) return p;
+    const lim = p.length >= 8 ? 2 : 1, c = [...voc].filter(v => Math.abs(v.length - p.length) <= lim && v.length >= 5).map(v => [distancia(p, v), v]).filter(x => x[0] <= lim).sort((a, b) => a[0] - b[0]);
+    return c.length && (c.length === 1 || c[0][0] < c[1][0]) ? c[0][1] : p;
+  }).join(' ');
+}
+function achar(q, tab, c) {
+  const xs = D[tab].map(l => ({id: l[0], n: l[c], p: limpo(l[c])})), certo = xs.filter(x => (' ' + q + ' ').includes(' ' + x.p + ' '));
+  if (certo.length) return certo;
+  const ps = q.split(' ').filter(p => p.length > 2 && !/^(com|sem|para|por|dos|das|que|qual|mais|operadora|dia|mes)$/.test(p) && !/\d/.test(p));
+  return xs.filter(x => x.p.split(' ').some(p => ps.includes(p)));
+}
+function periodo_(q) {
+  const ams = [...new Set(dias.map(d => Math.floor(d / 100)))], todo = {ini: ams[0], fim: ams.at(-1)}, anos = [...new Set(ams.map(a => Math.floor(a / 100)))];
+  const ano = (q.match(/\b(19|20)\d\d\b/) || [])[0]; if (ano && !anos.includes(+ano)) return {erro: `Só tenho dados de ${mesNome(todo.ini)} a ${mesNome(todo.fim)}.`};
+  const an = +ano || anos.at(-1), lim = (a, b) => { const x = ams.filter(m => m >= an * 100 + a && m <= an * 100 + b); return x.length ? {ini: x[0], fim: x.at(-1)} : {erro: `Não tenho dados desse período. Os dados vão de ${mesNome(todo.ini)} a ${mesNome(todo.fim)}.`}; };
+  let r = q.match(/\b(1|2|3|4|primeiro|segundo|terceiro|quarto|ultimo)o? (tri|se)mestre\b/);
+  if (r) { const t = r[2] === 'tri' ? 3 : 6; if (r[1] === 'ultimo') return {ini: ams.at(-t) || ams[0], fim: todo.fim}; const k = +r[1] || ['primeiro', 'segundo', 'terceiro', 'quarto'].indexOf(r[1]) + 1; return lim((k - 1) * t + 1, k * t); }
+  if (/\b(ultimo mes|mes passado|mes atual|este mes|esse mes)\b/.test(q)) return {ini: todo.fim, fim: todo.fim};
+  const ms = [...q.matchAll(new RegExp(`\\b(${MESES.map((m, i) => m + '|' + M[i]).join('|')})\\b`, 'g'))].map(m => MESES.findIndex((x, i) => x === m[1] || M[i] === m[1]) + 1);
+  if (ms.length) {
+    const fora = ms.find(m => !ams.includes(an * 100 + m)); if (fora) return {erro: `Não tenho dados de ${mesNome(an * 100 + fora)}. Os dados vão de ${mesNome(todo.ini)} a ${mesNome(todo.fim)}.`};
+    if (ms.length === 1) return {ini: an * 100 + ms[0], fim: an * 100 + ms[0]};
+    const nome = m => `(${MESES[m - 1]}|${M[m - 1]})`;
+    if (ms.length === 2 && (/\bentre\b/.test(q) || new RegExp(`${nome(ms[0])}( de \\d+)? (a|ate) ${nome(ms[1])}`).test(q))) return {ini: an * 100 + Math.min(...ms), fim: an * 100 + Math.max(...ms)};
+    return {lista: [...new Set(ms)].sort((a, b) => a - b).map(m => an * 100 + m), ini: an * 100 + Math.min(...ms), fim: an * 100 + Math.max(...ms)};
+  }
+  return ano || /\b(ano|periodo todo|todo o periodo|todos os meses|geral)\b/.test(q) ? {...todo} : null;
+}
+let ctx = null;
+const EXEMPLOS = ['Qual foi a ocupação da UTI Adulto em março?', 'Qual unidade tem o maior custo por paciente-dia?', 'Mostre a mortalidade por mês', 'Quais itens mais faltaram no estoque?', 'Espera no pronto-socorro por risco', 'As conexões estão funcionando?'];
+const eBom = f => f.ini === f.fim ? `em ${mesNome(f.ini)}` : `de ${mesNome(f.ini)} a ${mesNome(f.fim)}`;
+function responder(pergunta) {
+  const q = corrigir(limpo(pergunta)), diz = (texto, mais) => ({texto, ...mais});
+  if (!q) return diz('Escreva uma pergunta.', {sugestoes: EXEMPLOS.slice(0, 3)});
+  let ind = IND.find(i => i.re.test(q));
+  if (/\b(conexao|conexoes|testes?|tabelas?|chaves?|dimensao|dimensoes|fatos?|fonte)\b/.test(q) && (!ind || ind.id === 'saidas')) {
+    const r = verificar(), n = r.filter(x => x[2]), l = Object.keys(MODELO);
+    return diz(n.length ? `${n.length} de ${r.length} testes de conexão falharam. O primeiro foi: ${n[0][1]}.` : `As conexões estão funcionando: os ${r.length} testes de chave e de regra passaram.`,
+      {nota: `São ${l.length} tabelas: ${l.filter(t => t.startsWith('dim')).length} dimensões e ${l.filter(t => t.startsWith('fact')).length} fatos.`, tab: [['Tabela', 'O que guarda', 'Linhas'], l.map(t => [t, MODELO[t].desc, D[t].length])]});
+  }
+  if (!ind && /\b(ajuda|oi|ola|bom dia|boa tarde|boa noite|o que voce|pode fazer|indicadores|perguntar)\b/.test(q))
+    return diz('Pergunte sobre um indicador. Você pode dizer a unidade, o mês e como quer dividir o resultado.', {tab: [['Indicador', 'Dá para dividir por'], IND.map(i => [i.n, i.dims.map(d => DNOME[d]).join(', ')])], sugestoes: EXEMPLOS.slice(0, 3)});
+  if (/\b(quantos|numero de|total de) leitos\b|leitos (livres|vagos|disponiveis)/.test(q) && !/ocupad/.test(q)) {
+    const k = dias.at(-1), ls = unidades().map(u => { const c = censoDia.get(k + '|' + u.id); return [u.n, c ? c[3] : null, c ? c[3] - c[2] : null]; });
+    return diz(`São ${nf(soma(ls, l => l[1] || 0))} leitos, com ${nf(soma(ls, l => l[2] || 0))} livres em ${k % 100}/${mesNome(Math.floor(k / 100))}, o último dia com dados.`, {tab: [['Unidade', 'Leitos', 'Livres'], ls], nota: `Tabela: fact_censo_diario. Fonte: ${fonteAtual}.`});
+  }
+  if (ind && /\bcomo\b.*\bcalcul|\bo que (e|sao|significa)\b|\bformula\b|\bdefinicao\b/.test(q)) return diz(`${ind.n}: ${ind.regra}.`, {nota: `Tabelas: ${ind.tb}.`});
+  const fora = q.match(FORA);
+  if (fora) return diz(`Ainda não respondo sobre "${fora[0]}". Não vou estimar um número.`, {sugestoes: EXEMPLOS.slice(0, 3)});
+  const p = periodo_(q); if (p && p.erro) return diz(p.erro);
+  const us = achar(q, 'dim_unidade', 1), cs = achar(q, 'dim_convenio', 1), its = achar(q, 'dim_item', 1),
+    usaItem = (ind || (ctx && ctx.ind) || {dims: []}).dims.includes('item'), rs = ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'].filter(r => new RegExp(`\\b${limpo(r)}\\b`).test(q)).map(r => ({id: r, n: r}));
+  let grupo = Object.keys(DIMS).find(d => DIMS[d].test(q)); const segue = ctx && (!ind || /^e\b/.test(q)), algo = p || us.length || cs.length || its.length || rs.length || grupo;
+  // "cirúrgica" pode ser a clínica ou a máscara: fora de estoque, só vale a palavra que não é nome de unidade
+  if (!usaItem) its.splice(0, its.length, ...its.filter(i => i.p.split(' ').some(p => p.length > 3 && !/\d/.test(p) && p !== 'procedimento' && q.split(' ').includes(p) && !D.dim_unidade.some(u => limpo(u[1]).split(' ').includes(p)))));
+  if (ind && !ind.dims.includes('unidade') && us.length && !/\b(unidade|uti|clinica|maternidade)\b/.test(q)) us.length = 0;
+  if (!ind) { if (!ctx || !algo) return diz('Não entendi qual indicador você quer. Tente uma destas perguntas ou escreva "ajuda".', {sugestoes: EXEMPLOS.slice(0, 4)}); ind = ctx.ind; }
+  const todo = {ini: Math.floor(dias[0] / 100), fim: Math.floor(dias.at(-1) / 100)}, sel = {unidade: us, convenio: cs, item: its, risco: rs};
+  let lista = p && p.lista; const per = p || (segue ? {ini: ctx.f.ini, fim: ctx.f.fim} : todo), f = {ini: per.ini, fim: per.fim}, nomes = [];
+  if (segue && !p && ctx.lista) lista = ctx.lista;
+  if (grupo && sel[grupo] && sel[grupo].length === 1) grupo = null;
+  for (const d of Object.keys(sel)) {
+    if (!sel[d].length && segue && ctx.nomes[d] && grupo !== d) sel[d] = ctx.nomes[d];
+    if (sel[d].length && !ind.dims.includes(d)) return diz(`${ind.n} não pode ser separado por ${DNOME[d]} nestes dados. Dá para dividir por ${ind.dims.map(x => DNOME[x]).join(' ou ')}.`);
+    if (sel[d].length === 1) { f[d] = sel[d][0].id; nomes.push(sel[d][0].n); }
+  }
+  if (grupo && !ind.dims.includes(grupo)) return diz(`${ind.n} não pode ser separado por ${DNOME[grupo]} nestes dados. Dá para dividir por ${ind.dims.map(x => DNOME[x]).join(' ou ')}.`);
+  const varios = Object.keys(sel).find(d => sel[d].length > 1), menor = /\b(menor|menos|menores|minimo|mais baix\w+)\b/.test(q), maior = /\b(maior|mais|maiores|maximo|top|ranking|pior|melhor)\b/.test(q);
+  if (varios && !grupo) grupo = varios;
+  if (lista && lista.length > 1 && (!grupo || grupo === 'mes')) grupo = 'mes'; else if (lista && lista.length > 1 && lista.length < (f.fim - f.ini + 1)) return diz('Para separar por outra divisão, escolha um mês só ou um intervalo, como "de março a maio".');
+  if (!grupo && (maior || menor)) grupo = ind.dims.find(d => f[d] == null);
+  ctx = {ind, f, nomes: sel, lista};
+  const onde = nomes.length ? ` (${nomes.join(', ')})` : '', base = {nota: `Cálculo: ${ind.regra}. Tabelas: ${ind.tb}. Fonte: ${fonteAtual}.`};
+  if (!grupo) {
+    const r = ind.f(f); if (r.v == null) return diz(`Não há dados de ${ind.n.toLowerCase()}${onde} ${eBom(f)}.`, base);
+    if (r.oculto) return diz(`${ind.n}${onde} ${eBom(f)}: valor suprimido, porque são menos de 3 casos.`, base);
+    return diz(`${ind.n}${onde} ${eBom(f)}: ${ind.fmt(r.v)}.`, {...base, det: r.det || (ind.un ? `${nf(r.n)} ${ind.un[0]} em ${nf(r.d)} ${ind.un[1]}.` : '')});
+  }
+  const ams = [...new Set(dias.map(d => Math.floor(d / 100)))].filter(a => a >= f.ini && a <= f.fim && (!lista || lista.includes(a)));
+  const tipo = grupo === 'item' && !varios ? (/\b(medicament|remedio)/.test(q) ? 'Medicamento' : /\bmateria(l|is)\b/.test(q) ? 'Material' : null) : null;
+  const membros = grupo === 'mes' ? ams.map(a => ({n: mesNome(a), f: {...f, ini: a, fim: a}})) : (varios === grupo ? sel[grupo] : grupo === 'risco' ? ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'].map(r => ({id: r, n: r})) : D['dim_' + grupo].filter(l => !tipo || l[2] === tipo).map(l => ({id: l[0], n: l[1]}))).map(x => ({n: x.n, f: {...f, [grupo]: x.id}}));
+  let its_ = membros.map(m => { const r = ind.f(m.f); return {n: m.n, v: r.oculto ? null : r.v, t: r.oculto ? 'suprimido' : null}; });
+  const validos = its_.filter(i => i.v != null).sort((a, b) => menor ? a.v - b.v : b.v - a.v);
+  if (!validos.length) return diz(`Não há valores para mostrar de ${ind.n.toLowerCase()}${onde} ${eBom(f)}.`, base);
+  const ocultos = its_.filter(i => i.t).length, semTopo = ocultos && !validos[0].v && !menor;
+  const topo = validos.filter(i => i.v === validos[0].v), corta = grupo === 'item' && !varios ? 8 : 99;
+  if (grupo !== 'mes' && grupo !== 'risco') its_ = [...validos, ...its_.filter(i => i.v == null)].slice(0, corta);
+  const quem = topo.length > 3 ? `${topo.length} empatados` : topo.map(t => t.n).join(' e ');
+  return diz(`${ind.n}${onde} por ${DNOME[grupo]}${tipo ? `, só ${tipo.toLowerCase()}` : ''}, ${lista ? 'em ' + lista.map(mesNome).join(' e ') : eBom(f)}. ` + (semTopo ? 'Nenhum chegou a 3 casos.' : `O ${menor ? 'menor' : 'maior'} valor${ocultos ? ' entre os que podem ser mostrados' : ''} foi ${ind.fmt(validos[0].v)}, ${topo.length > 3 ? 'com ' : grupo === 'mes' ? 'em ' : 'de '}${quem}.`),
+    {...base, det: corta === 8 && membros.length > 8 ? `Mostrando ${its_.length} de ${membros.length} itens.` : ocultos ? 'Valores com 1 ou 2 casos ficam suprimidos para proteger o paciente.' : '', graf: {itens: its_, fmt: ind.fmt, cab: [DNOME[grupo][0].toUpperCase() + DNOME[grupo].slice(1), ind.n]}});
+}
+/* só as perguntas ficam guardadas, neste navegador; as respostas são recalculadas */
+const CHAVE = 'laboratorio-hospitalar-perguntas'; let perguntas = [], reaberto = false;
+const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(perguntas.slice(-30))); } catch { /* navegador sem armazenamento */ } };
+function perguntar(texto, rola = true) {
+  const t = texto.trim().slice(0, 300); if (!t) return;
+  const r = responder(t), caixa = el('div', {className: 'resp'}, el('p', {className: 'frase'}, r.texto));
+  if (r.det) caixa.append(el('p', {}, r.det));
+  const eu = el('div', {className: 'perg'}, t); $('conversa').append(eu, caixa); $('vazio').hidden = true; $('b-limpar').hidden = false;
+  if (r.graf) { const g = el('div', {className: 'graf'}); caixa.append(g); g.redesenhar = () => barras(g, r.graf.itens, r.graf.fmt, r.graf.cab); g.redesenhar(); }
+  if (r.tab) caixa.append(el('div', {className: 'rolar'}, tabela(...r.tab)));
+  if (r.nota) caixa.append(el('p', {className: 'sub'}, r.nota));
+  if (r.sugestoes) caixa.append(chips(r.sugestoes));
+  perguntas.push(t); if (rola) { guardar(); eu.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
+}
+const chips = xs => el('div', {className: 'chips'}, ...xs.map(x => el('button', {type: 'button', className: 'acao', onclick: () => perguntar(x)}, x)));
+const redesenharChat = () => { if (!$('chat').hidden) document.querySelectorAll('#conversa .graf').forEach(g => g.redesenhar()); };
+function abrirChat() {
+  redesenharChat();
+  if (reaberto) return; reaberto = true; $('exemplos').replaceChildren(chips(EXEMPLOS));
+  let a = []; try { a = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { /* começa vazio */ }
+  if (Array.isArray(a)) a.filter(x => typeof x === 'string').forEach(x => perguntar(x, false));
+}
+$('f-chat').onsubmit = e => { e.preventDefault(); perguntar($('pergunta').value); $('pergunta').value = ''; };
+$('b-limpar').onclick = () => { perguntas = []; ctx = null; guardar(); $('conversa').replaceChildren(); $('vazio').hidden = false; $('b-limpar').hidden = true; $('pergunta').focus(); };
+
+/* tabelas e ligações lidas dos arquivos do repositório */
+let BASE = CARGA.dados, fonteBase = 'cópia embutida na página';
+const ESTADO = {};
+async function lerGithub() {
+  const st = $('gh-estado'); st.className = ''; st.textContent = 'Lendo as tabelas do GitHub…'; $('b-reler').disabled = true;
+  try {
+    const pega = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw Error(`${u} respondeu ${r.status}`); return r; };
+    const c = await (await pega('conexoes.json')).json(), novo = Object.fromEntries(Object.keys(MODELO).map(t => [t, []])), falta = Object.keys(MODELO).filter(t => !c.tabelas[t]);
+    if (falta.length) throw Error(`conexoes.json não indica o arquivo de ${falta.join(', ')}`);
+    const lig = c.relacoes.map(r => { const [t, k] = r.de.split('.'), [t2, k2] = r.para.split('.'); if (!MODELO[t] || col(t, k) < 0 || !MODELO[t2] || MODELO[t2].pk[0] !== k2) throw Error(`ligação inválida em conexoes.json: ${r.de} com ${r.para}`); return [t, k, t2]; });
+    await Promise.all(Object.keys(MODELO).map(async t => { novo[t] = montar(t, lerCsv(await (await pega(c.tabelas[t])).text())); }));
+    for (const m of Object.values(MODELO)) for (const x of m.cols) x.fk = null;
+    for (const [t, k, t2] of lig) MODELO[t].cols[col(t, k)].fk = t2;
+    BASE = novo; fonteBase = 'tabelas do GitHub'; ESTADO.c = c;
+    if (!alterado) { D = BASE; fonteAtual = fonteBase; tudo(); } else listar();
+    st.className = 'ok'; st.textContent = `Conectado ao GitHub: 13 tabelas e ${lig.length} ligações lidas às ${new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}.`;
+  } catch (e) {
+    st.className = 'erro'; st.textContent = `Não leu do GitHub: ${e.message}. A tela está usando a ${fonteBase === 'tabelas do GitHub' ? 'última leitura boa' : fonteBase}.`;
+  }
+  $('b-reler').disabled = false;
+}
+function listar() {
+  const c = ESTADO.c || CARGA.conexoes, raiz = `https://github.com/${c.repositorio}/blob/${c.branch}/${c.pasta}/`;
+  $('gh-tabelas').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...['Tabela', 'Arquivo no GitHub', 'Linhas'].map((x, i) => el('th', {scope: 'col', className: i === 2 ? 'n' : ''}, x)))),
+    el('tbody', {}, ...Object.keys(MODELO).map(t => el('tr', {}, el('td', {}, t), el('td', {}, el('a', {href: raiz + c.tabelas[t], target: '_blank', rel: 'noopener'}, c.tabelas[t])), el('td', {className: 'n'}, nf(BASE[t].length)))))));
+  $('gh-lig').href = raiz + 'conexoes.json';
+}
+$('b-reler').onclick = lerGithub;
 tudo();
+if (location.protocol.startsWith('http')) lerGithub();
+else { $('gh-estado').textContent = 'Página aberta do computador: usando a cópia embutida. A leitura do GitHub funciona no site publicado.'; $('b-reler').disabled = true; }
 </script>
 </body>
 </html>
