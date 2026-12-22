@@ -1,0 +1,17 @@
+sk_cid,codigo,descricao
+1,I21,Infarto agudo do miocárdio
+2,I50,Insuficiência cardíaca
+3,J18,Pneumonia
+4,A41,Septicemia
+5,I64,Acidente vascular cerebral
+6,N39,Infecção urinária
+7,K35,Apendicite aguda
+8,K80,Cálculo da vesícula
+9,S72,Fratura do fêmur
+10,K40,Hérnia inguinal
+11,O80,Parto normal
+12,O82,Parto cesáreo
+13,P07,Prematuridade
+14,P22,Desconforto respiratório do recém-nascido
+15,R07,Dor torácica
+16,R10,Dor abdominal

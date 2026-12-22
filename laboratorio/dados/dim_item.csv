@@ -1,0 +1,21 @@
+sk_item,nome,grupo,custo_unitario
+1,Dipirona 500 mg/ml,Medicamento,1.9
+2,Ceftriaxona 1 g,Medicamento,8.4
+3,Omeprazol 40 mg,Medicamento,7.2
+4,Heparina 5.000 UI,Medicamento,14.5
+5,Noradrenalina 2 mg/ml,Medicamento,6.8
+6,Fentanila 50 mcg/ml,Medicamento,5.6
+7,Insulina regular,Medicamento,28.0
+8,Soro fisiológico 500 ml,Solução,5.1
+9,Ringer com lactato 500 ml,Solução,5.7
+10,Glicose 5% 500 ml,Solução,5.4
+11,Seringa 10 ml,Material,0.55
+12,Cateter venoso 20G,Material,2.3
+13,Equipo macrogotas,Material,2.9
+14,Luva de procedimento,Material,0.32
+15,Luva estéril,Material,1.8
+16,Máscara cirúrgica,Material,0.21
+17,Gaze estéril,Material,0.95
+18,Sonda vesical,Material,6.3
+19,Tubo endotraqueal,Material,9.7
+20,Fio de sutura nylon,Material,4.6

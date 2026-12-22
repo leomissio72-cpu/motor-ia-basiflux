@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório do motor hospitalar</title>
+<style>
+:root{color-scheme:light;--fundo:#edf2f3;--folha:#fff;--tinta:#12282f;--tinta2:#4e646b;--linha:#d3dee1;--grade:#e3eaec;
+--marca:#0f4c5c;--serie:#257de0;--vazio:#dbe5e8;--ok:#0b7a1b;--erro:#b92829;--aviso:#fff3d1}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#10191c;--folha:#191f21;--tinta:#e9f0f1;--tinta2:#a0b1b6;
+--linha:#344246;--grade:#2a3437;--marca:#8fcbd8;--serie:#338ced;--vazio:#334146;--ok:#4cc95f;--erro:#f07c7c;--aviso:#40371c}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.topo,main{max-width:1180px;margin:auto;padding:0 20px}
+.topo{padding-top:22px}
+h1{font-size:1.45rem;margin:0;color:var(--marca)}
+h2{font-size:1.2rem;margin:36px 0 4px}
+h3{font-size:1rem;margin:0}
+p{margin:4px 0;max-width:75ch}
+.sub{color:var(--tinta2);font-size:.92rem}
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--linha);overflow-x:auto}
+nav button{border:0;background:none;padding:11px 14px;color:var(--tinta2);white-space:nowrap;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-selected=true]{color:var(--marca);font-weight:600;border-color:var(--marca)}
+a{color:var(--serie)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--serie);outline-offset:2px}
+main{padding-bottom:60px}
+.acao{background:var(--folha);border:1px solid var(--linha);border-radius:6px;padding:8px 16px}
+.acao.forte{background:#0f4c5c;color:#fff;border-color:#0f4c5c}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.filtros label{font-size:.88rem;color:var(--tinta2);display:grid;gap:3px}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--linha);border-radius:6px;background:var(--folha);color:var(--tinta)}
+.folha{background:var(--folha);padding:20px;border-radius:8px;min-width:0}
+.leitos-topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.ala{display:grid;grid-template-columns:150px 1fr 120px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--grade)}
+.camas{display:flex;flex-wrap:wrap;gap:4px}
+.cama{width:15px;height:24px;border-radius:3px;background:var(--vazio)}
+.cama.cheia{background:var(--serie)}
+.ala b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.dia{display:flex;gap:14px;align-items:center;margin-top:14px}
+.dia input{flex:1;min-width:0;accent-color:var(--serie);height:44px}
+.chave{display:inline-flex;gap:6px;align-items:center;margin-left:14px;font-size:.88rem;color:var(--tinta2)}
+.chave i{width:12px;height:16px;border-radius:2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--linha);border-radius:8px;overflow:hidden;margin-top:14px}
+.nums div{background:var(--folha);padding:14px 16px}
+.nums span{display:block;font-size:.88rem;color:var(--tinta2)}
+.nums strong{font-size:1.55rem;font-weight:600;line-height:1.3}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--tinta2);font-size:13px}
+svg .forte{fill:var(--tinta);font-weight:600}
+details{margin-top:10px;font-size:.92rem}
+summary{cursor:pointer;color:var(--tinta2);padding:8px 0}
+.rolar{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--grade);white-space:nowrap}
+th{color:var(--tinta2);font-weight:600;position:sticky;top:0;background:var(--folha)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+#dica{position:fixed;pointer-events:none;background:var(--tinta);color:var(--folha);padding:6px 10px;border-radius:5px;font-size:.86rem;z-index:9;max-width:260px}
+.modelo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:90px;margin-top:16px}
+.modelo>svg{position:absolute;inset:0;height:100%;pointer-events:none}
+.modelo path{fill:none;stroke:var(--serie);stroke-width:2}
+.dims{display:grid;gap:12px;align-content:center}
+.tab{text-align:left;background:var(--folha);border:1px solid var(--linha);border-radius:8px;padding:12px 16px;width:100%;position:relative}
+.tab.sel{border-color:var(--serie);box-shadow:0 0 0 1px var(--serie)}
+.tab span{display:block;color:var(--tinta2);font-size:.88rem}
+.fato{align-self:center;border-top:5px solid var(--marca)}
+.fato li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--grade);font-size:.92rem}
+.fato ul{list-style:none;padding:0;margin:10px 0 0}
+.fato small,.tab small{color:var(--tinta2)}
+.conexao{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#soltar{border:2px dashed var(--linha);border-radius:8px;padding:22px;margin-top:14px}
+#soltar.sobre{border-color:var(--serie)}
+.aviso{background:var(--aviso);padding:12px 16px;border-radius:6px;margin-top:16px}
+.ok{color:var(--ok);font-weight:600}.erro{color:var(--erro);font-weight:600}
+@media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}.ala{grid-template-columns:1fr auto;gap:6px 14px}.camas{grid-column:1/-1;grid-row:2}
+.cama{width:14px;height:19px}.modelo{gap:36px}.fato li{display:block}.fato li small{margin-left:6px}.tab{padding:10px;font-size:.88rem;overflow-wrap:anywhere}.filtros label{flex:1 1 130px}select{width:100%}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Laboratório do motor hospitalar</h1>
+  <p class="sub">Dados fictícios para teste. <span id="fonte"></span></p>
+  <nav role="tablist" aria-label="Seções">
+    <button role="tab" id="a-painel" aria-controls="painel" aria-selected="true">Painel</button>
+    <button role="tab" id="a-modelo" aria-controls="modelo" aria-selected="false" tabindex="-1">Fato e dimensão</button>
+    <button role="tab" id="a-conexoes" aria-controls="conexoes" aria-selected="false" tabindex="-1">Conexões</button>
+  </nav>
+</header>
+<main>
+  <div class="aviso" id="aviso" role="alert" hidden></div>
+
+  <section id="painel" role="tabpanel" aria-labelledby="a-painel">
+    <div class="filtros">
+      <label>De<select id="f-ini"></select></label>
+      <label>Até<select id="f-fim"></select></label>
+      <label>Unidade<select id="f-un"></select></label>
+    </div>
+    <div class="folha">
+      <div class="leitos-topo"><h3>Leitos em <span id="dia-nome"></span></h3>
+        <div><span class="chave"><i style="background:var(--serie)"></i>Ocupado</span><span class="chave"><i style="background:var(--vazio)"></i>Livre</span></div></div>
+      <div id="alas"></div>
+      <label class="dia"><span class="sub">Escolha o dia</span><input type="range" id="dia" min="0" step="1"></label>
+    </div>
+    <div class="nums" id="nums"></div>
+    <div class="duas">
+      <div class="folha"><h3>Ocupação por mês</h3><div id="g-ocup"></div></div>
+      <div class="folha"><h3>Custo por paciente-dia, em R$</h3><div id="g-custo"></div></div>
+      <div class="folha"><h3>Saídas por convênio</h3><div id="g-conv"></div></div>
+      <div class="folha"><h3>Permanência média por unidade, em dias</h3><div id="g-perm"></div></div>
+    </div>
+    <h2>Pronto-socorro e estoque</h2>
+    <p class="sub">Valem para o hospital inteiro. O filtro de unidade não se aplica aqui.</p>
+    <div class="duas">
+      <div class="folha"><h3>Espera média por classificação de risco, em minutos</h3><div id="g-ps"></div></div>
+      <div class="folha"><h3>Dias em falta, os 8 itens com mais ruptura</h3><div id="g-rupt"></div></div>
+    </div>
+  </section>
+
+  <section id="modelo" role="tabpanel" aria-labelledby="a-modelo" hidden>
+    <div class="filtros"><label>Tabela fato<select id="f-fato"></select></label></div>
+    <p class="sub">As linhas ligam cada chave do fato à sua dimensão. Toque em uma tabela para ver os dados.</p>
+    <div class="modelo" id="estrela"></div>
+    <div class="folha" style="margin-top:22px"><h3 id="t-nome"></h3><p class="sub" id="t-sub"></p><div class="rolar" id="t-linhas" tabindex="0"></div></div>
+  </section>
+
+  <section id="conexoes" role="tabpanel" aria-labelledby="a-conexoes" hidden>
+    <h2>Conectar uma planilha</h2>
+    <p>Abra a <a href="planilha_teste.xlsx" download>planilha de teste</a>, edite e traga de volta. Também aceita CSV com o nome da tabela, como fact_custo.csv. O arquivo é lido só neste navegador e não é enviado a lugar nenhum.</p>
+    <div id="soltar">
+      <label class="acao forte" style="display:inline-block;cursor:pointer" for="arq">Escolher arquivo</label>
+      <input type="file" id="arq" accept=".xlsx,.csv" multiple style="position:absolute;opacity:0;width:1px;height:1px">
+      <span class="sub">&nbsp;ou arraste para cá</span>
+      <p id="msg" role="status"></p>
+    </div>
+    <h2>Testes de conexão entre as tabelas</h2>
+    <p id="resumo" role="status"></p>
+    <div class="conexao">
+      <button class="acao" id="b-erro">Simular um erro de chave</button>
+      <button class="acao" id="b-volta">Restaurar dados de teste</button>
+    </div>
+    <div class="folha rolar" style="margin-top:14px;max-height:none" id="testes"></div>
+  </section>
+</main>
+<div id="dica" hidden></div>
+<script id="carga" type="application/json">__CARGA__</script>
+<script>
+'use strict';
+const CARGA = JSON.parse(document.getElementById('carga').textContent), MODELO = CARGA.modelo;
+let D = CARGA.dados, fonteAtual = 'planilha de teste', alterado = false;
+const $ = id => document.getElementById(id);
+const col = (t, c) => MODELO[t].cols.findIndex(x => x.nome === c);
+const nf = (v, d = 0) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = v => v == null ? 'sem dados' : nf(v * 100, 1) + '%';
+const M = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mesNome = am => M[am % 100 - 1] + '/' + Math.floor(am / 100);
+const nDia = k => Date.UTC(Math.floor(k / 1e4), Math.floor(k / 100) % 100 - 1, k % 100) / 864e5;
+const soma = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const razao = (a, b) => b ? a / b : null;
+
+function el(tag, props, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) k in e ? e[k] = v : e.setAttribute(k, v);
+  e.append(...filhos.filter(x => x != null));
+  return e;
+}
+function sv(tag, attrs, texto) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+function dica(e, texto) {
+  const mostra = ev => {
+    const d = $('dica'); d.textContent = texto; d.hidden = false;
+    const r = e.getBoundingClientRect(), x = ev.clientX || r.left + r.width / 2, y = ev.clientY || r.top;
+    d.style.left = Math.max(4, Math.min(x + 12, innerWidth - d.offsetWidth - 8)) + 'px';
+    d.style.top = Math.max(4, y - d.offsetHeight - 12) + 'px';
+  };
+  e.addEventListener('pointermove', mostra); e.addEventListener('focus', mostra);
+  for (const s of ['pointerleave', 'blur']) e.addEventListener(s, () => $('dica').hidden = true);
+}
+function tabela(cab, linhas) {
+  const num = cab.map((_, j) => linhas.length > 0 && linhas.every(l => l[j] == null || typeof l[j] === 'number'));
+  return el('table', {}, el('thead', {}, el('tr', {}, ...cab.map((c, j) => el('th', {className: num[j] ? 'n' : '', scope: 'col'}, c)))),
+    el('tbody', {}, ...linhas.map(l => el('tr', {}, ...l.map((v, j) => el('td', {className: num[j] ? 'n' : ''}, v == null ? '' : String(v)))))));
+}
+const verTabela = (cab, linhas) => el('details', {}, el('summary', {}, 'Ver em tabela'), el('div', {className: 'rolar'}, tabela(cab, linhas)));
+
+/* gráficos */
+function barras(id, itens, fmt, cab) {
+  const w = $(id).clientWidth || 480, rot = Math.min(Math.max(...itens.map(i => i.n.length)) * 7.4 + 14, w * .56), h = 34, max = Math.max(...itens.map(i => i.v || 0), 1e-9);
+  const s = sv('svg', {viewBox: `0 0 ${w} ${itens.length * h + 8}`, height: itens.length * h + 8, role: 'img', 'aria-label': cab.join(' por ')});
+  itens.forEach((it, i) => {
+    const y = i * h + 8, L = Math.max(0, (w - rot - 75) * (it.v || 0) / max), r = Math.min(4, L / 2);
+    s.append(sv('text', {x: 0, y: y + 15}, it.n));
+    if (L > 0) s.append(sv('path', {fill: 'var(--serie)', d: `M${rot} ${y}h${L - r}q${r} 0 ${r} ${r}v${20 - 2 * r}q0 ${r} ${-r} ${r}h${r - L}z`}));
+    s.append(sv('text', {x: rot + L + 8, y: y + 15, class: 'forte'}, it.v == null ? 'sem dados' : fmt(it.v)));
+    const alvo = sv('rect', {x: 0, y: y - 6, width: w, height: h, fill: 'transparent'});
+    dica(alvo, `${it.n}: ${it.v == null ? 'sem dados' : fmt(it.v)}`); s.append(alvo);
+  });
+  $(id).replaceChildren(s, verTabela(cab, itens.map(i => [i.n, i.v == null ? 'sem dados' : fmt(i.v)])));
+}
+function linha(id, pts) {
+  const w = $(id).clientWidth || 480, H = 230, e = 44, b = 200, t = 14, dir = w - 30;
+  const x = i => pts.length === 1 ? (e + dir) / 2 : e + 12 + i * (dir - e - 12) / (pts.length - 1), y = v => b - v * (b - t);
+  const s = sv('svg', {viewBox: `0 0 ${w} ${H}`, height: H, role: 'img', 'aria-label': 'Ocupação por mês, escala de 0% a 100%'});
+  for (const g of [0, .25, .5, .75, 1]) s.append(sv('line', {x1: e, x2: w, y1: y(g), y2: y(g), stroke: 'var(--grade)'}), sv('text', {x: e - 8, y: y(g) + 4, 'text-anchor': 'end'}, g * 100 + '%'));
+  const bons = pts.map((p, i) => ({...p, i})).filter(p => p.v != null);
+  s.append(sv('path', {d: bons.map((p, k) => (k ? 'L' : 'M') + x(p.i) + ' ' + y(p.v)).join(''), fill: 'none', stroke: 'var(--serie)', 'stroke-width': 2, 'stroke-linejoin': 'round'}));
+  const cada = Math.ceil(pts.length / (w / 48));
+  pts.forEach((p, i) => { if (i % cada === 0) s.append(sv('text', {x: x(i), y: H - 8, 'text-anchor': 'middle'}, M[p.am % 100 - 1])); });
+  bons.forEach((p, k) => {
+    s.append(sv('circle', {cx: x(p.i), cy: y(p.v), r: 4.5, fill: 'var(--serie)', stroke: 'var(--folha)', 'stroke-width': 2}));
+    if (k === bons.length - 1) s.append(sv('text', {x: x(p.i), y: y(p.v) - 13, 'text-anchor': 'middle', class: 'forte'}, pct(p.v)));
+    const lg = (dir - e) / pts.length, a = sv('rect', {x: x(p.i) - lg / 2, y: t, width: lg, height: b - t, fill: 'transparent'});
+    dica(a, `${mesNome(p.am)}: ${pct(p.v)}`); s.append(a);
+  });
+  $(id).replaceChildren(s, verTabela(['Mês', 'Ocupação'], pts.map(p => [mesNome(p.am), pct(p.v)])));
+}
+
+/* indicadores: mesmas regras de testar_conexoes.py */
+function metricas(ini, fim, un) {
+  const a = ini * 100 + 1, b = fim * 100 + 31, no = (k, u) => k != null && k >= a && k <= b && (!un || u === un);
+  const censo = D.fact_censo_diario.filter(x => no(x[0], x[1])), altas = D.fact_internacao.filter(x => no(x[7], x[2]));
+  const ent = new Map();
+  for (const x of D.fact_internacao) (ent.get(x[1]) || ent.set(x[1], []).get(x[1])).push(x);
+  return {pacientes_dia: soma(censo, x => x[2]), leitos_dia: soma(censo, x => x[3]), saidas: altas.length,
+    obitos: altas.filter(x => x[8] === 'Óbito').length, custo: soma(D.fact_custo.filter(x => no(x[0], x[1])), x => x[3]),
+    reinternacoes: altas.filter(x => ent.get(x[1]).some(y => y[0] !== x[0] && y[6] >= x[7] && nDia(y[6]) - nDia(x[7]) <= 30)).length};
+}
+
+/* testes de chave e de regra */
+function verificar() {
+  const out = [];
+  for (const [t, m] of Object.entries(MODELO)) {
+    const ix = m.pk.map(c => col(t, c)), vistos = new Set(); let n = 0;
+    for (const l of D[t]) { const k = ix.map(i => l[i]).join('|'); if (vistos.has(k) || ix.some(i => l[i] == null)) n++; vistos.add(k); }
+    out.push(['Chave primária', `${t}: ${m.pk.join(' + ')}`, n]);
+  }
+  for (const [t, m] of Object.entries(MODELO)) m.cols.forEach((c, i) => {
+    if (!c.fk) return;
+    const j = col(c.fk, MODELO[c.fk].pk[0]), pks = new Set(D[c.fk].map(l => l[j]));
+    out.push(['Chave estrangeira', `${t}.${c.nome} liga em ${c.fk}`, D[t].filter(l => !pks.has(l[i]) && !(c.nulo && l[i] == null)).length]);
+  });
+  const C = D.fact_censo_diario, fim = Math.max(0, ...C.map(c => c[0])), noites = new Map(), nf_ = fim ? nDia(fim) + 1 : 0;
+  for (const x of D.fact_internacao) {
+    const ate = x[7] ? Math.min(nDia(x[7]), nf_) : nf_;
+    for (let d = Math.max(nDia(x[6]), nf_ - 4000); d < ate; d++) { const k = d + '|' + x[2]; noites.set(k, (noites.get(k) || 0) + 1); }
+  }
+  out.push(['Regra', 'Censo igual às internações, dia a dia', C.filter(c => (noites.get(nDia(c[0]) + '|' + c[1]) || 0) !== c[2]).length]);
+  out.push(['Regra', 'Pacientes não passam do número de leitos', C.filter(c => c[2] > c[3]).length]);
+  out.push(['Regra', 'Alta não é anterior à entrada', D.fact_internacao.filter(x => x[7] && x[7] < x[6]).length]);
+  out.push(['Regra', 'Saldo do estoque fecha', D.fact_estoque_mensal.filter(x => x[2] + x[3] - x[4] - x[5] !== x[6]).length]);
+  return out;
+}
+
+/* leitura de arquivos, sem biblioteca externa */
+async function lerXlsx(buf) {
+  const v = new DataView(buf), u8 = new Uint8Array(buf), dec = new TextDecoder();
+  let p = buf.byteLength - 22;
+  while (p >= 0 && v.getUint32(p, true) !== 0x06054b50) p--;
+  if (p < 0) throw Error('não é um arquivo .xlsx válido');
+  const ent = {}; let q = v.getUint32(p + 16, true);
+  for (let n = v.getUint16(p + 10, true); n--;) {
+    const nl = v.getUint16(q + 28, true);
+    ent[dec.decode(u8.subarray(q + 46, q + 46 + nl))] = {m: v.getUint16(q + 10, true), tam: v.getUint32(q + 20, true), pos: v.getUint32(q + 42, true)};
+    q += 46 + nl + v.getUint16(q + 30, true) + v.getUint16(q + 32, true);
+  }
+  const abrir = async nome => {
+    const e = ent[nome]; if (!e) return null;
+    const i = e.pos + 30 + v.getUint16(e.pos + 26, true) + v.getUint16(e.pos + 28, true), b = u8.subarray(i, i + e.tam);
+    const txt = e.m ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : dec.decode(b);
+    return new DOMParser().parseFromString(txt, 'application/xml');
+  };
+  const tags = (n, t) => [...n.getElementsByTagNameNS('*', t)], texto = n => tags(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  const livro = await abrir('xl/workbook.xml'), rels = await abrir('xl/_rels/workbook.xml.rels'), ss = await abrir('xl/sharedStrings.xml');
+  if (!livro || !rels) throw Error('não é um arquivo .xlsx válido');
+  const frases = ss ? tags(ss, 'si').map(texto) : [], alvo = {}, out = {}, d1904 = tags(livro, 'workbookPr').some(x => /^(1|true)$/.test(x.getAttribute('date1904')));
+  for (const r of tags(rels, 'Relationship')) alvo[r.getAttribute('Id')] = r.getAttribute('Target');
+  for (const s of tags(livro, 'sheet')) {
+    const nome = s.getAttribute('name'); if (!MODELO[nome]) continue;
+    const a = alvo[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')];
+    const doc = await abrir(a.startsWith('/') ? a.slice(1) : 'xl/' + a), linhas = [];
+    for (const r of tags(doc, 'row')) {
+      const l = []; let j = -1;
+      for (const c of r.children) {
+        const ref = (c.getAttribute('r') || '').replace(/\d/g, '');
+        j = ref ? [...ref].reduce((s, x) => s * 26 + x.charCodeAt(0) - 64, 0) - 1 : j + 1;
+        const t = c.getAttribute('t'), n = tags(c, 'v')[0]?.textContent;
+        l[j] = t === 'inlineStr' ? texto(c) : n == null || n === '' ? null : t === 's' ? frases[+n] : t === 'str' || t === 'e' || t === 'd' ? n : +n;
+      }
+      linhas.push(Array.from(l, x => x ?? null));
+    }
+    out[nome] = {linhas, d1904};
+  }
+  return out;
+}
+function lerCsv(txt) {
+  txt = txt.replace(/^\uFEFF/, '');
+  const sep = (txt.split('\n')[0].match(/;/g) || []).length ? ';' : ',', linhas = []; let l = [], c = '', asp = false;
+  for (let i = 0; i < txt.length; i++) {
+    const x = txt[i];
+    if (asp) { if (x === '"' && txt[i + 1] === '"') { c += x; i++; } else if (x === '"') asp = false; else c += x; }
+    else if (x === '"') asp = true;
+    else if (x === sep) { l.push(c); c = ''; }
+    else if (x === '\n') { l.push(c.replace(/\r$/, '')); linhas.push(l); l = []; c = ''; }
+    else c += x;
+  }
+  if (c || l.length) { l.push(c.replace(/\r$/, '')); linhas.push(l); }
+  return {linhas: linhas.map(r => r.map(x => x === '' ? null : x)), virgula: sep === ';'};
+}
+function montar(t, {linhas, d1904, virgula}) {
+  const cols = MODELO[t].cols, cab = (linhas[0] || []).map(x => String(x ?? '').trim()), ix = cols.map(c => cab.indexOf(c.nome));
+  const falta = cols.filter((_, i) => ix[i] < 0).map(c => c.nome);
+  if (falta.length) throw Error(`${t} está sem a coluna ${falta.join(', ')}`);
+  const out = [];
+  linhas.slice(1).forEach((l, n) => {
+    if (l.every(v => v == null || v === '')) return;
+    out.push(cols.map((c, i) => {
+      let v = l[ix[i]] ?? null;
+      if (v === '') v = null;
+      if (v == null) return null;
+      if (c.tipo === 'DATE' && typeof v === 'number') return new Date((v - (d1904 ? 24107 : 25569)) * 864e5).toISOString().slice(0, 10);
+      if (c.tipo === 'INTEGER' || c.tipo === 'DOUBLE') {
+        const x = typeof v === 'number' ? v : Number(virgula ? v.trim().replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : v.trim());
+        if (!Number.isFinite(x) || c.tipo === 'INTEGER' && !Number.isInteger(x)) throw Error(`${t}, linha ${n + 2}, coluna ${c.nome}: "${v}" não é um número ${c.tipo === 'INTEGER' ? 'inteiro' : 'válido'}`);
+        if (/^sk_tempo/.test(c.nome) && !(x > 19000000 && x < 22000000 && new Date(nDia(x) * 864e5).toISOString().slice(0, 10).replaceAll('-', '') === String(x)))
+          throw Error(`${t}, linha ${n + 2}, coluna ${c.nome}: ${v} não é uma data AAAAMMDD`);
+        return x;
+      }
+      return String(v);
+    }));
+  });
+  if (!out.length) throw Error(`${t} está vazia`);
+  return out;
+}
+async function conectar(arqs) {
+  const msg = $('msg'); msg.className = ''; msg.textContent = 'Lendo o arquivo…';
+  try {
+    const novo = {};
+    for (const a of arqs) {
+      if (/\.xlsx$/i.test(a.name)) for (const [t, x] of Object.entries(await lerXlsx(await a.arrayBuffer()))) novo[t] = montar(t, x);
+      else if (/\.csv$/i.test(a.name)) {
+        const t = a.name.replace(/\.csv$/i, '');
+        if (!MODELO[t]) throw Error(`${a.name} não tem o nome de uma tabela do modelo`);
+        novo[t] = montar(t, lerCsv(await a.text()));
+      } else throw Error(`${a.name} não é .xlsx nem .csv`);
+    }
+    const n = Object.keys(novo).length;
+    if (!n) throw Error('nenhuma aba dim_ ou fact_ do modelo foi encontrada');
+    D = {...D, ...novo}; fonteAtual = arqs.length === 1 ? arqs[0].name : `${arqs.length} arquivos`; alterado = true;
+    tudo(); msg.className = 'ok';
+    msg.textContent = `Conectado: ${n} ${n === 1 ? 'tabela lida' : 'tabelas lidas'} de ${fonteAtual}.` + (n < 13 ? ' As demais continuam como estavam.' : '');
+  } catch (e) { msg.className = 'erro'; msg.textContent = `Não conectou: ${e.message}. Os dados anteriores foram mantidos.`; }
+}
+
+/* telas */
+const unidades = () => D.dim_unidade.map(u => ({id: u[0], n: u[1], leitos: u[2]}));
+let dias = [], diasP = [], censoDia = new Map();
+function opcoes(s, ops, v) { s.replaceChildren(...ops.map(([a, b]) => el('option', {value: a}, b))); if (ops.some(o => String(o[0]) === String(v))) s.value = v; }
+function preparar() {
+  dias = [...new Set(D.fact_censo_diario.map(c => c[0]))].sort((a, b) => a - b);
+  censoDia = new Map(D.fact_censo_diario.map(c => [c[0] + '|' + c[1], c]));
+  const ms = [...new Set(dias.map(d => Math.floor(d / 100)))].map(m => [m, mesNome(m)]);
+  opcoes($('f-ini'), ms, $('f-ini').value || ms[0][0]);
+  opcoes($('f-fim'), ms, $('f-fim').value || ms.at(-1)[0]);
+  if (!$('f-fim').dataset.ok) { $('f-fim').value = ms.at(-1)[0]; $('f-fim').dataset.ok = 1; }
+  opcoes($('f-un'), [['', 'Todas'], ...unidades().map(u => [u.id, u.n])], $('f-un').value);
+}
+/* o mapa de leitos só anda dentro do período filtrado */
+function periodo() {
+  const a = +$('f-ini').value, b = +$('f-fim').value, antes = diasP[+$('dia').value];
+  diasP = dias.filter(d => d >= a * 100 + 1 && d <= b * 100 + 31);
+  $('dia').max = diasP.length - 1; const i = diasP.indexOf(antes); $('dia').value = i < 0 ? diasP.length - 1 : i;
+  leitos();
+}
+function leitos() {
+  const k = diasP[+$('dia').value], un = +$('f-un').value;
+  const nome = `${k % 100} de ${new Date(nDia(k) * 864e5).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric', timeZone: 'UTC'})}`;
+  $('dia-nome').textContent = nome; $('dia').setAttribute('aria-valuetext', nome);
+  $('alas').replaceChildren(...unidades().filter(u => !un || u.id === un).map(u => {
+    const c = censoDia.get(k + '|' + u.id), cheios = c ? c[2] : 0, tot = c ? c[3] : 0;
+    return el('div', {className: 'ala'}, el('span', {}, u.n),
+      el('div', {className: 'camas', 'aria-hidden': 'true'}, ...Array.from({length: Math.min(tot, 400)}, (_, i) => el('span', {className: 'cama' + (i < cheios ? ' cheia' : '')}))),
+      el('b', {}, c ? `${cheios} de ${tot}` : 'sem dados'));
+  }));
+}
+function painel() {
+  const un = +$('f-un').value || null; let ini = +$('f-ini').value, fim = +$('f-fim').value;
+  const m = metricas(ini, fim, un), sup = (n, d) => n > 0 && n < 3 ? 'suprimido' : pct(razao(n, d)), ou = (v, f) => v == null ? 'sem dados' : f(v);
+  const ts = [['Ocupação', pct(razao(m.pacientes_dia, m.leitos_dia))], ['Saídas', nf(m.saidas)],
+    ['Permanência média', ou(razao(m.pacientes_dia, m.saidas), v => nf(v, 1) + ' dias')], ['Mortalidade', sup(m.obitos, m.saidas)],
+    ['Reinternação em 30 dias', sup(m.reinternacoes, m.saidas)], ['Custo por paciente-dia', ou(razao(m.custo, m.pacientes_dia), v => 'R$ ' + nf(v))]];
+  $('nums').replaceChildren(...ts.map(([a, b]) => el('div', {title: b === 'suprimido' ? 'Menos de 3 casos: valor oculto para proteger o paciente' : ''}, el('span', {}, a), el('strong', {}, b))));
+  const ms = [...$('f-ini').options].map(o => +o.value).filter(x => x >= ini && x <= fim);
+  linha('g-ocup', ms.map(am => { const x = metricas(am, am, un); return {am, v: razao(x.pacientes_dia, x.leitos_dia)}; }));
+  const us = unidades().filter(u => !un || u.id === un).map(u => ({n: u.n, m: metricas(ini, fim, u.id)}));
+  barras('g-custo', us.map(u => ({n: u.n, v: razao(u.m.custo, u.m.pacientes_dia)})).sort((a, b) => b.v - a.v), v => nf(v), ['Unidade', 'R$ por paciente-dia']);
+  barras('g-perm', us.map(u => ({n: u.n, v: razao(u.m.pacientes_dia, u.m.saidas)})).sort((a, b) => b.v - a.v), v => nf(v, 1), ['Unidade', 'Dias']);
+  const no = k => k >= ini * 100 + 1 && k <= fim * 100 + 31, altas = D.fact_internacao.filter(x => no(x[7]) && (!un || x[2] === un));
+  barras('g-conv', D.dim_convenio.map(c => ({n: c[1], v: altas.filter(x => x[3] === c[0]).length})).sort((a, b) => b.v - a.v), v => nf(v), ['Convênio', 'Saídas']);
+  const ps = D.fact_atendimento_ps.filter(x => no(x[1])), ordem = ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'];
+  barras('g-ps', ordem.map(r => { const a = ps.filter(x => x[5] === r); return {n: r, v: razao(soma(a, x => x[6]), a.length)}; }), v => nf(v), ['Risco', 'Minutos']);
+  const es = D.fact_estoque_mensal.filter(x => no(x[0]));
+  barras('g-rupt', D.dim_item.map(i => ({n: i[1], v: soma(es.filter(x => x[1] === i[0]), x => x[7])})).sort((a, b) => b.v - a.v).slice(0, 8), v => nf(v), ['Item', 'Dias em falta']);
+}
+let aberta = 'fact_internacao';
+function estrela() {
+  const f = $('f-fato').value, refs = [...new Set(MODELO[f].cols.filter(c => c.fk).map(c => c.fk))];
+  const cartao = t => { const b = el('button', {className: 'tab' + (t === aberta ? ' sel' : ''), type: 'button'}, el('strong', {}, t), el('span', {}, MODELO[t].desc), el('small', {}, nf(D[t].length) + ' linhas')); b.dataset.t = t; b.onclick = () => abrir(t); return b; };
+  const fato = el('div', {className: 'tab fato' + (f === aberta ? ' sel' : '')}, el('button', {className: 'acao', type: 'button', onclick: () => abrir(f)}, f),
+    el('span', {}, MODELO[f].desc), el('small', {}, nf(D[f].length) + ' linhas'),
+    el('ul', {}, ...MODELO[f].cols.map(c => { const li = el('li', {}, c.nome, el('small', {}, [MODELO[f].pk.includes(c.nome) && 'PK', c.fk && 'FK'].filter(Boolean).join(' e ') || 'medida ou atributo')); if (c.fk) li.dataset.fk = c.fk; return li; })));
+  const g = sv('svg', {'aria-hidden': 'true'});
+  $('estrela').replaceChildren(g, el('div', {className: 'dims'}, ...refs.map(cartao)), fato);
+  const o = $('estrela').getBoundingClientRect(); if (!o.width) return;
+  for (const li of fato.querySelectorAll('[data-fk]')) {
+    const a = $('estrela').querySelector(`[data-t="${li.dataset.fk}"]`).getBoundingClientRect(), b = li.getBoundingClientRect(), c = fato.getBoundingClientRect();
+    const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top, x2 = c.left - o.left, y2 = b.top + b.height / 2 - o.top, mx = (x1 + x2) / 2;
+    g.append(sv('path', {d: `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`}));
+  }
+}
+function abrir(t) {
+  aberta = t; estrela();
+  $('t-nome').textContent = t; $('t-sub').textContent = `${MODELO[t].desc}. Primeiras 20 de ${nf(D[t].length)} linhas.`;
+  $('t-linhas').replaceChildren(tabela(MODELO[t].cols.map(c => c.nome), D[t].slice(0, 20)));
+}
+function testes() {
+  const r = verificar(), ruins = r.filter(x => x[2]);
+  $('resumo').className = ruins.length ? 'erro' : 'ok';
+  $('resumo').textContent = ruins.length ? `${ruins.length} de ${r.length} testes falharam.` : `Os ${r.length} testes passaram.`;
+  const tb = tabela(['Resultado', 'Tipo', 'O que foi testado', 'Erros'], [...ruins, ...r.filter(x => !x[2])].map(x => [x[2] ? '✕ Falha' : '✓ OK', x[0], x[1], x[2]]));
+  for (const tr of tb.tBodies[0].rows) tr.cells[0].className = tr.cells[0].textContent.includes('OK') ? 'ok' : 'erro';
+  $('testes').replaceChildren(tb);
+  $('aviso').hidden = !ruins.length;
+  $('aviso').textContent = 'Há falhas nos testes de conexão. Os números do painel podem estar errados. Veja a aba Conexões.';
+}
+function tudo() {
+  $('fonte').textContent = `Fonte atual: ${fonteAtual}.`; $('b-volta').disabled = !alterado;
+  preparar(); periodo(); painel(); abrir(aberta); testes();
+}
+const abas = [...document.querySelectorAll('nav button')];
+function ir(b) {
+  for (const x of abas) { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !s; }
+  if (b.id === 'a-painel') painel(); if (b.id === 'a-modelo') estrela();
+}
+abas.forEach((b, i) => { b.onclick = () => ir(b); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = abas[(i + d + abas.length) % abas.length]; n.focus(); ir(n); } }; });
+$('dia').oninput = leitos;
+$('f-un').onchange = () => { leitos(); painel(); };
+$('f-ini').onchange = () => { if (+$('f-ini').value > +$('f-fim').value) $('f-fim').value = $('f-ini').value; periodo(); painel(); };
+$('f-fim').onchange = () => { if (+$('f-ini').value > +$('f-fim').value) $('f-ini').value = $('f-fim').value; periodo(); painel(); };
+opcoes($('f-fato'), Object.keys(MODELO).filter(t => t.startsWith('fact')).map(t => [t, t]));
+$('f-fato').onchange = () => abrir($('f-fato').value);
+$('arq').onchange = async e => { const a = [...e.target.files]; if (a.length) await conectar(a); e.target.value = ''; };
+const S = $('soltar');
+S.ondragover = e => { e.preventDefault(); S.classList.add('sobre'); };
+S.ondragleave = () => S.classList.remove('sobre');
+S.ondrop = e => { e.preventDefault(); S.classList.remove('sobre'); conectar([...e.dataTransfer.files]); };
+$('b-erro').onclick = () => { D = {...D, fact_internacao: D.fact_internacao.map((l, i) => i ? l : l.with(2, 99))}; fonteAtual = 'dados com erro simulado'; alterado = true; $('msg').textContent = ''; tudo(); };
+$('b-volta').onclick = () => { D = CARGA.dados; fonteAtual = 'planilha de teste'; alterado = false; $('msg').textContent = ''; tudo(); };
+let espera; addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { if (!$('painel').hidden) painel(); if (!$('modelo').hidden) estrela(); }, 120); });
+tudo();
+</script>
+</body>
+</html>

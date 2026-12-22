@@ -1,0 +1,48 @@
+# Laboratório do motor hospitalar
+
+Tela, planilha e modelo fato/dimensão com **dados 100% fictícios**, para testar sem instalar nada.
+Foi montado a partir do handoff e **não é o código original do motor**. Fica isolado nesta pasta.
+
+## Testar em 1 minuto
+
+1. Baixe a pasta e abra `index.html` no navegador.
+2. Abra `planilha_teste.xlsx`, mude um valor em uma aba `fact_` e salve.
+3. Na aba **Conexões**, escolha o arquivo. O painel recalcula e os 37 testes rodam de novo.
+
+A planilha carregada vale até recarregar a página. O arquivo é lido no navegador e não é enviado.
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | Tela pronta, com os dados embutidos (gerada, não edite) |
+| `tela.html` | Código da tela |
+| `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
+| `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |
+| `modelo.py` | Definição das tabelas e chaves |
+| `gerar.py` | Recria tudo (depois, abra e salve a planilha para calcular as fórmulas) |
+| `testar_conexoes.py` | Compara Excel, CSV (DuckDB) e SQLite |
+
+## Testes
+
+```bash
+pip install duckdb openpyxl pytest
+```
+
+```bash
+python laboratorio/testar_conexoes.py
+```
+
+```bash
+python -m pytest -q laboratorio
+```
+
+A tela é testada com `node laboratorio/teste_tela.js` (precisa do Playwright).
+
+## Regras a validar com o hospital
+
+- Paciente-dia: presente à meia-noite. O dia da entrada conta, o da alta não.
+- Permanência média = pacientes-dia / saídas.
+- Mortalidade = óbitos / saídas, sem ajuste de risco.
+- Reinternação = nova entrada do mesmo paciente em até 30 dias / todas as saídas. As altas do último mês têm menos de 30 dias de acompanhamento.
+- Taxas com 1 ou 2 casos aparecem como "suprimido".
