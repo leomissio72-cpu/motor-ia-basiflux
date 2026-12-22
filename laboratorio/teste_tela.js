@@ -28,9 +28,11 @@ w.save(${JSON.stringify(editada)})`);
   }
   console.log('OK indicadores da tela iguais ao SQL:', esperado.length, 'combinações');
   await foto('painel');
-  await p.selectOption('#f-un', '1'); assert.equal(await p.locator('.ala').count(), 1);
+  await p.selectOption('#f-un', '1'); assert.equal(await p.locator('.ala.fora').count(), 4);
+  await p.click('.ala[data-un="1"]'); assert.equal(await p.inputValue('#f-un'), ''); await p.click('.ala[data-un="1"]'); assert.equal(await p.inputValue('#f-un'), '1');
   await p.selectOption('#f-ini', '202611'); await p.selectOption('#f-fim', '202603'); assert.equal(await p.inputValue('#f-ini'), '202603');
   await p.fill('#dia', '0'); assert.match(await texto('dia-nome'), /^1 de março/);
+  await p.click('#tocar'); await p.waitForFunction(() => +document.getElementById('dia').value > 1); await p.click('#tocar');
   await p.selectOption('#f-un', '');
   console.log('OK filtros e mapa de leitos');
 

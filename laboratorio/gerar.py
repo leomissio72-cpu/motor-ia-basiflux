@@ -6,6 +6,7 @@ import csv
 import json
 import math
 import random
+from base64 import b64encode
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -286,7 +287,9 @@ def main():
     carga = {"modelo": {k: {"desc": d, "pk": pk, "cols": [dict(zip(("nome", "tipo", "fk", "nulo"), c)) for c in cols]}
                         for k, (d, pk, cols) in MODELO.items()}, "dados": t}
     js = json.dumps(carga, ensure_ascii=False, separators=(",", ":"), default=str).replace("<", "\\u003c")
-    html = (AQUI / "tela.html").read_text(encoding="utf-8").replace("__CARGA__", js)
+    html = (AQUI / "tela.html").read_text(encoding="utf-8")
+    html = html.replace("__CARGA__", js).replace(
+        "__FONTE__", "data:font/woff2;base64," + b64encode((AQUI / "fonte.woff2").read_bytes()).decode())
     (AQUI / "index.html").write_text(html, encoding="utf-8")
     print({k: len(v) for k, v in t.items()})
 

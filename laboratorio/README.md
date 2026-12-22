@@ -19,6 +19,7 @@ A planilha carregada vale até recarregar a página. O arquivo é lido no navega
 | `tela.html` | Código da tela |
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
 | `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |
+| `fonte.woff2` | Fonte Atkinson Hyperlegible Next, licença OFL em `fonte-LICENSE.txt` |
 | `modelo.py` | Definição das tabelas e chaves |
 | `gerar.py` | Recria tudo (depois, abra e salve a planilha para calcular as fórmulas) |
 | `testar_conexoes.py` | Compara Excel, CSV (DuckDB) e SQLite |
