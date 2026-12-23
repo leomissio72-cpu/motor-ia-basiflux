@@ -1,0 +1,71 @@
+nome;sinonimos;tipo;para_que_serve;referencia_adulto;como_ler;busca_sigtap
+Hemograma;hemograma completo|hb|leucócitos|plaquetas|hemoglobina;Laboratório;Avalia hemácias, leucócitos e plaquetas.;Hemoglobina: homem 13 a 17 e mulher 12 a 16 g/dl. Leucócitos: 4.000 a 11.000/mm³. Plaquetas: 150.000 a 450.000/mm³.;Hemoglobina baixa indica anemia. Leucócitos altos sugerem infecção ou inflamação. Plaquetas baixas aumentam o risco de sangramento.;0202020380
+Creatinina;função renal|tfg;Laboratório;Avalia a função dos rins.;Cerca de 0,6 a 1,3 mg/dl, conforme sexo e massa muscular.;Subida de 0,3 mg/dl em 48 horas ou de 50% em 7 dias sugere lesão renal aguda.;0202010317
+Ureia;ureia sérica;Laboratório;Função renal, hidratação e sangramento digestivo.;Cerca de 15 a 45 mg/dl.;Muito alta em relação à creatinina sugere desidratação ou sangramento digestivo alto.;0202010694
+Sódio;natremia;Laboratório;Equilíbrio de água e sal.;135 a 145 mEq/l.;Abaixo de 125 ou com sintoma neurológico é grave. Corrigir devagar.;0202010635
+Potássio;calemia;Laboratório;Risco de arritmia.;3,5 a 5,0 mEq/l.;Acima de 6,0 ou abaixo de 2,5 costuma ser resultado crítico. Hemólise da amostra pode elevar falsamente.;0202010600
+Cálcio;calcemia|cálcio iônico;Laboratório;Osso, paratireoide, câncer e arritmia.;Total: cerca de 8,5 a 10,5 mg/dl. Iônico: 1,1 a 1,3 mmol/l.;Corrigir o total pela albumina ou medir o iônico.;0202010210
+Magnésio;magnesemia;Laboratório;Arritmia, convulsão e potássio que não corrige.;Cerca de 1,6 a 2,6 mg/dl.;Baixo dificulta corrigir o potássio e o cálcio.;0202010562
+Glicemia;glicose|glicemia de jejum|glicemia capilar|dextro|hgt;Laboratório;Diagnóstico e controle do diabetes.;Jejum: 70 a 99 mg/dl. De 100 a 125 é pré-diabetes. A partir de 126 em dois testes, diabetes.;Abaixo de 70 é hipoglicemia. Em internados, o alvo usual é 140 a 180 mg/dl.;0202010473
+Hemoglobina glicada;hba1c|glicada;Laboratório;Média da glicose em cerca de 3 meses.;Abaixo de 5,7%. De 5,7% a 6,4% é pré-diabetes. A partir de 6,5%, diabetes.;Anemia e transfusão podem alterar o resultado.;0202010503
+Lactato;ácido lático;Laboratório;Marca falta de oxigênio nos tecidos.;Até 2 mmol/l.;Alto na sepse e no choque. Repetir para ver a queda.;0202010538
+Gasometria arterial;gasometria|ph|pco2|po2|bicarbonato;Laboratório;Oxigenação, ventilação e equilíbrio ácido-base.;pH 7,35 a 7,45. PaCO2 35 a 45 mmHg. Bicarbonato 22 a 26 mEq/l. PaO2 80 a 100 mmHg.;Ler pH, depois PaCO2 e bicarbonato, compensação e relação PaO2/FiO2.;0202010732
+Proteína C reativa;pcr laboratorial|proteína c reativa|pcr;Laboratório;Marca inflamação.;Em geral até 5 mg/l. Conferir a unidade.;Vale mais a tendência do que um valor isolado. Não diferencia sozinha infecção de inflamação.;0202030202
+Procalcitonina;pct;Laboratório;Ajuda a decidir quando suspender antibiótico.;Em geral abaixo de 0,1 a 0,25 ng/ml.;Queda acentuada apoia encurtar o antibiótico. Não atrasar o início por causa dela.;
+Troponina;troponina ultrassensível;Laboratório;Detecta lesão do músculo do coração.;Abaixo do percentil 99 do método usado.;Importa a subida ou queda entre coletas. Também sobe em sepse, falha renal e embolia.;0202031209
+BNP e NT-proBNP;bnp|nt-probnp|peptídeo natriurético;Laboratório;Apoia o diagnóstico de insuficiência cardíaca.;BNP abaixo de 100 pg/ml ou NT-proBNP abaixo de 300 pg/ml torna improvável o quadro agudo.;Sobe com idade e falha renal. Pode ser menor na obesidade.;
+D-dímero;dímero d|d dimero;Laboratório;Ajuda a excluir trombose e embolia.;Em geral abaixo de 500 ng/ml (FEU). Acima de 50 anos pode-se ajustar pela idade.;Negativo com baixa probabilidade exclui. Positivo sozinho não confirma.;
+INR e tempo de protrombina;inr|tap|coagulograma|ttpa;Laboratório;Avalia a coagulação e a varfarina.;INR 0,8 a 1,2 sem anticoagulante. Alvo usual com varfarina: 2 a 3.;Alto indica risco de sangramento ou falha do fígado.;0202020142
+TGO e TGP;tgo|tgp|ast|alt|transaminases|enzimas hepáticas;Laboratório;Lesão das células do fígado.;Em geral até 40 U/l.;Valores acima de 1.000 sugerem hepatite aguda, falta de sangue no fígado ou intoxicação.;0202010643|0202010651
+Bilirrubinas;bilirrubina;Laboratório;Icterícia, fígado e vias biliares.;Total até 1,2 mg/dl. Direta até 0,3 mg/dl.;Direta alta sugere obstrução ou doença do fígado. Indireta alta sugere hemólise.;0202010201
+Fosfatase alcalina e gama-GT;fosfatase alcalina|ggt|gama gt;Laboratório;Obstrução biliar e osso.;Varia com método, sexo e idade.;As duas altas sugerem via biliar. Só a fosfatase pode ser osso ou gravidez.;0202010422|0202010465
+Albumina;albumina sérica;Laboratório;Função do fígado e gravidade.;3,5 a 5,0 g/dl.;Cai na inflamação: não usar sozinha para diagnosticar desnutrição.;
+Lipase e amilase;lipase|amilase;Laboratório;Pancreatite.;Conforme o método.;Três vezes o limite superior, com dor típica, apoia pancreatite. A lipase é mais específica.;0202010554|0202010180
+CPK;ck|creatinofosfoquinase|cpk;Laboratório;Lesão muscular.;Conforme o método, sexo e massa muscular.;Acima de cinco vezes o limite sugere rabdomiólise: hidratar e vigiar o rim.;0202010325
+Ferritina;ferro|perfil de ferro;Laboratório;Estoque de ferro.;Abaixo de 30 ng/ml indica falta de ferro na maioria dos adultos.;Sobe na inflamação. Associar à saturação de transferrina.;0202010384
+Vitamina B12;b12|cobalamina;Laboratório;Anemia com hemácias grandes e sintomas neurológicos.;Em geral acima de 200 a 300 pg/ml.;Baixa em veganos, gastrectomizados e uso longo de metformina.;0202010708
+TSH e T4 livre;tsh|t4|tireoide;Laboratório;Função da tireoide.;TSH de cerca de 0,4 a 4,5 mUI/l.;TSH alto com T4 baixo é hipotireoidismo. TSH baixo com T4 alto é hipertireoidismo.;0202060250|0202060381
+Colesterol e triglicerídeos;colesterol|ldl|hdl|triglicerídeos|lipidograma;Laboratório;Risco cardiovascular.;O alvo de LDL depende do risco do paciente.;Quanto maior o risco, menor o LDL desejado.;0202010295|0202010678
+PSA;antígeno prostático;Laboratório;Avaliação da próstata.;Depende da idade e do tamanho da próstata.;Sobe também na inflamação e no aumento benigno. Decidir o rastreio com o paciente.;0202030105
+Urina tipo 1;eas|exame de urina|sumário de urina|urina 1;Laboratório;Infecção, sangue, proteína e glicose na urina.;Sem nitrito, poucas células e sem proteína.;Nitrito e leucócitos com sintomas sugerem infecção.;0202050017
+Urocultura;cultura de urina;Microbiologia;Identifica a bactéria e a sensibilidade.;Sem crescimento.;Sem sintoma, em geral não tratar. Exceções: gestante e antes de certas cirurgias urológicas.;0202080080
+Hemocultura;cultura de sangue;Microbiologia;Identifica bactéria ou fungo no sangue.;Sem crescimento.;Colher dois ou mais pares antes do antibiótico, sem atrasar o tratamento. Taxa de contaminação deve ficar abaixo de 3%.;0202080153
+Teste rápido molecular para tuberculose;trm-tb|baciloscopia|escarro|baar;Microbiologia;Detecta o bacilo e a resistência à rifampicina.;Não detectado.;Isolar até excluir na suspeita pulmonar.;0202080048
+Líquor;punção lombar|lcr|líquido cefalorraquidiano;Laboratório;Meningite e doenças neurológicas.;Límpido, até 5 células/mm³, proteína de cerca de 15 a 45 mg/dl, glicose acima de 60% da glicemia.;Muitos neutrófilos com glicose baixa sugerem meningite bacteriana.;
+Teste de gravidez;beta-hcg|bhcg|hcg;Laboratório;Confirma gestação.;Negativo.;Fazer antes de radiação, cirurgia e certos remédios.;0202060217
+Tipagem sanguínea e prova cruzada;tipagem|coombs|fator rh|prova cruzada;Hemoterapia;Segurança da transfusão.;Compatível.;Conferência dupla na beira do leito.;0202120023|0202120082
+Eletrocardiograma;ecg|eletro;Cardiologia;Infarto, arritmia e distúrbio de potássio.;Ritmo sinusal, 60 a 100 por minuto.;Na dor torácica, fazer e interpretar em até 10 minutos.;0211020036
+Ecocardiograma;eco|ecocardiografia;Cardiologia;Função e válvulas do coração.;Fração de ejeção em geral a partir de 50% a 55%.;Até 40% define insuficiência cardíaca com fração reduzida.;0205010032
+Holter;monitor 24 horas;Cardiologia;Arritmias ao longo de 24 horas ou mais.;Sem arritmia relevante.;Relacionar com os sintomas anotados.;0211020044
+Teste ergométrico;teste de esforço|ergometria;Cardiologia;Isquemia e capacidade física.;Sem alteração no esforço.;Contraindicado em síndrome coronariana aguda instável.;0211020060
+Cateterismo cardíaco;cinecoronariografia|coronariografia;Hemodinâmica;Mostra as artérias do coração.;Sem obstrução importante.;Atenção ao contraste e à função renal.;0211020010
+Radiografia de tórax;raio x de tórax|rx de tórax|raio x|radiografia;Imagem;Pneumonia, derrame, congestão, pneumotórax e posição de cateter.;Pulmões livres.;Normal não exclui pneumonia inicial nem embolia.;0204030153
+Tomografia de crânio;tc de crânio|tomografia cerebral;Imagem;AVC, trauma e sangramento.;Sem alteração aguda.;No AVC isquêmico inicial pode ser normal. Serve para excluir sangramento.;0206010079
+Tomografia de tórax;tc de tórax|angiotomografia de tórax;Imagem;Pulmão, mediastino e embolia com contraste.;Sem alteração.;Avaliar alergia, função renal e gravidez antes do contraste.;0206020031
+Tomografia de abdome;tc de abdome|tomografia abdominal;Imagem;Apendicite, obstrução, cálculo e trauma.;Sem alteração.;Sem contraste para cálculo renal. Com contraste para a maioria das outras dúvidas.;0206030010|0206030037
+Ressonância magnética;rm|rnm|ressonância;Imagem;Cérebro, coluna, articulação, pelve e vias biliares.;Sem alteração.;Checar marca-passo, implante metálico e claustrofobia.;0207010064
+Ultrassom de abdome;ultrassonografia|usg|ultrassom|ecografia;Imagem;Vesícula, fígado, rins e líquido livre.;Sem alteração.;Primeiro exame para vesícula e em gestantes.;0205020046
+Ultrassom Doppler venoso;doppler|ecodoppler;Imagem;Trombose e varizes.;Veia que comprime e sem trombo.;Veia que não comprime sugere trombose.;0205010040
+Mamografia;rastreamento mamário|bi-rads|birads;Imagem;Rastreio e diagnóstico do câncer de mama.;BI-RADS 1 ou 2.;BI-RADS 0 pede complemento. 4 e 5 pedem biópsia.;0204030188
+Densitometria óssea;densitometria|osteoporose;Imagem;Osteoporose.;T-score a partir de -1,0.;Até -2,5 define osteoporose.;0204060028
+Endoscopia digestiva alta;endoscopia|eda;Endoscopia;Úlcera, sangramento, tumor e varizes.;Sem lesão.;No sangramento, em até 24 horas após estabilizar.;0209010037
+Colonoscopia;exame do intestino;Endoscopia;Rastreio de câncer, sangramento e doença inflamatória.;Sem lesão.;A qualidade do preparo define a qualidade do exame.;0209010029
+Broncoscopia;lavado broncoalveolar|broncoscopia;Endoscopia;Tumor, infecção, sangramento e corpo estranho.;Sem lesão.;Risco maior com oxigênio baixo.;0209040017
+Espirometria;prova de função pulmonar;Função pulmonar;Asma e DPOC.;Relação VEF1/CVF acima de 0,70 após broncodilatador.;Abaixo de 0,70 após broncodilatador confirma obstrução persistente.;0211080055
+Eletroencefalograma;eeg;Neurologia;Epilepsia e alteração da consciência.;Sem descarga epiléptica.;Normal não exclui epilepsia.;0211050040
+Biópsia e anatomopatológico;biópsia|anatomopatológico|histopatológico;Patologia;Confirma o diagnóstico de tumores e outras doenças.;Conforme o laudo.;Acompanhar o prazo do laudo, pois ele define o início do tratamento.;0203020030
+Papanicolau e teste de HPV;papanicolau|preventivo|citologia do colo|hpv;Patologia;Rastreio do câncer do colo do útero.;Negativo.;O SUS está adotando o teste de HPV por etapas. Conferir a rotina local.;0203010019
+Escala de Glasgow;glasgow|ecg de coma|nível de consciência;Escala;Mede a consciência: abertura ocular, resposta verbal e motora.;15 pontos.;13 a 15 leve, 9 a 12 moderado, 3 a 8 grave.;
+NEWS2;news|mews|sinais vitais|alerta precoce|deterioração;Escala;Detecta piora clínica por sinais vitais.;0 a 4: risco baixo.;5 a 6: avaliação urgente. 7 ou mais: resposta de emergência. Um parâmetro isolado com 3 pontos também pede avaliação.;
+SOFA e qSOFA;sofa|qsofa;Escala;Mede disfunção de órgãos.;0 em quem não tem disfunção prévia.;Aumento de 2 ou mais por infecção define sepse. O qSOFA não deve ser usado sozinho para triagem.;
+CURB-65;curb 65|curb65;Escala;Gravidade da pneumonia.;0 a 1: em geral ambulatorial.;2: considerar internação. 3 ou mais: internar e avaliar UTI.;
+CHA2DS2-VASc;chads vasc|risco de avc na fibrilação;Escala;Risco de AVC na fibrilação atrial.;0 no homem ou 1 na mulher: risco baixo.;2 ou mais no homem e 3 ou mais na mulher: anticoagulação em geral indicada.;
+Escore de Wells;wells;Escala;Probabilidade de trombose ou embolia.;Baixa probabilidade.;Define se basta o D-dímero ou se precisa de imagem.;
+NIHSS;escala de avc|nihss;Escala;Gravidade do AVC.;0 pontos.;Quanto maior, mais grave. Valor alto sugere obstrução de grande vaso.;
+Escala de Braden;braden;Escala;Risco de lesão por pressão.;19 a 23: sem risco relevante.;15 a 18 leve, 13 a 14 moderado, 10 a 12 alto, até 9 muito alto.;
+Escala de Morse;morse|risco de queda;Escala;Risco de queda.;0 a 24: risco baixo.;25 a 44 moderado, 45 ou mais alto.;
+Escala de RASS;rass|sedação;Escala;Nível de sedação e agitação.;0: alerta e calmo.;Alvo usual na UTI: de 0 a -2, salvo indicação de sedação profunda.;
+Escala de dor;eva|escala numérica de dor|escala visual;Escala;Mede a dor de 0 a 10.;0.;1 a 3 leve, 4 a 6 moderada, 7 a 10 intensa. Reavaliar após o remédio.;
+Apgar;índice de apgar;Escala;Vitalidade do recém-nascido em 1 e 5 minutos.;7 a 10.;Não decide o início da reanimação, que é imediato quando preciso.;
+Classificação ASA;asa|risco anestésico;Escala;Estado físico antes da anestesia.;ASA 1: saudável.;De 1 a 5, e 6 para doador. A letra E indica emergência.;
+Sistema de Fugulin;fugulin|classificação de pacientes;Escala;Grau de dependência da enfermagem.;Cuidado mínimo.;Alimenta o cálculo de pessoal do Cofen.;

@@ -79,7 +79,7 @@ print(json.dumps(dict(
   console.log('OK CSV e arquivos inválidos, sem perder os dados anteriores');
 
   // Chat: cada resposta confere com o SQL
-  await p.click('#b-volta'); await p.click('#a-chat'); assert.equal(await p.locator('#exemplos button').count(), 6);
+  await p.click('#b-volta'); await p.click('#a-chat'); assert.equal(await p.locator('#exemplos button').count(), 8);
   const br = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const sql = (a, b, u) => esperado.find(e => e[0] === a && e[1] === b && e[2] === u)[3], ano = u => sql(202601, 202611, u), tri = u => sql(202603, 202605, u);
   const casos = [
@@ -98,7 +98,7 @@ print(json.dumps(dict(
     ['consumo em maio', 'R$ ' + br(x.consumo)], ['perdas por vencimento', 'R$ ' + br(x.perda)], ['cobertura em maio', br(x.cobertura, 1) + ' dias'],
     ['Quais itens mais faltaram no estoque?', `${x.falta[1]} dias em falta, de ${x.falta[0]}`],
     ['qual mês teve mais óbitos na maternidade', 'Nenhum chegou a 3 casos'], ['medicamentos com mais perda', 'por item, só medicamento'],
-    ['custo da dipirona', 'não pode ser separado por item'], ['quais remédios faltaram em abril', 'só medicamento'], ['qual o mês com mais internações?', 'Internações por mês'],
+    ['custo da dipirona', 'Teto de preço de dipirona'], ['quais remédios faltaram em abril', 'só medicamento'], ['qual o mês com mais internações?', 'Internações por mês'],
     ['quantos leitos livres hoje', 'São 125 leitos, com 24 livres em 30/nov/2026'], ['como é calculada a ocupação?', 'pacientes-dia divididos por leitos-dia'],
     ['consumo de máscara cirúrgica', 'Máscara cirúrgica'], ['ruptura da luva', 'por item'],
     ['saídas do SUS entre março e maio', br(x.sus)], ['quantos atendimentos no pronto-socorro', br(x.ps)],
@@ -129,6 +129,7 @@ print(json.dumps(dict(
   await web.goto(`http://127.0.0.1:${srv.address().port}/`); await web.click('#a-conexoes'); await web.waitForSelector('#gh-estado.ok');
   assert.match(await web.textContent('#gh-estado'), /13 tabelas e 20 ligações/); assert.match(await web.textContent('#fonte'), /tabelas do GitHub/);
   assert(await web.evaluate(() => JSON.stringify(D) === JSON.stringify(CARGA.dados)), 'CSV do repositório difere da cópia embutida');
+  await web.waitForTimeout(300); assert.equal(await web.textContent('#sb-estado'), '');
   if (prints) await web.screenshot({ path: path.join(prints, 'github.png') });
   srv.modo = 'editado'; await web.click('#b-reler'); await web.waitForFunction(() => D.fact_custo.some(l => l[3] === 123456.5));
   srv.modo = 'quebrado'; await web.click('#b-reler'); await web.waitForSelector('#gh-estado.erro');

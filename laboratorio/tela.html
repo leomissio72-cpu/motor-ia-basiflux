@@ -106,6 +106,7 @@ button.tab:hover{border-color:var(--serie)}
 .perg{justify-self:end;max-width:85%;background:var(--noite);color:var(--claro);padding:11px 18px;border-radius:18px 18px 4px 18px;overflow-wrap:anywhere;scroll-margin-top:16px}
 .resp{background:var(--folha);border-radius:4px 18px 18px 18px;padding:18px 22px;min-width:0}
 .resp .frase{font-size:1.12rem;font-weight:650;line-height:1.4}.graf{margin:16px 0 0}.resp .rolar{margin-top:12px}.resp .sub{margin-top:10px}
+.parte{margin-top:16px}.parte h3{margin:0 0 2px;font-size:1rem}.resp details{margin-top:14px}.resp td{white-space:normal;vertical-align:top;min-width:96px}
 #f-chat{position:sticky;bottom:0;display:flex;gap:10px;padding:16px 0;margin-top:16px;background:var(--fundo)}
 #pergunta{flex:1;min-width:0;min-height:50px;padding:8px 16px;border:1px solid var(--tinta2);border-radius:8px;background:var(--folha)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -197,18 +198,20 @@ button.tab:hover{border-color:var(--serie)}
   </section>
 
   <section id="chat" role="tabpanel" aria-labelledby="a-chat" hidden>
-    <div class="titulo-chat"><h2>Pergunte aos dados</h2><button class="acao" id="b-limpar" type="button" hidden>Limpar conversa</button></div>
-    <p class="sub">As respostas são calculadas das tabelas, por regras. Este chat ainda não usa inteligência artificial.</p>
+    <div class="titulo-chat"><h2>Pergunte à base</h2><button class="acao" id="b-limpar" type="button" hidden>Limpar conversa</button></div>
+    <p class="sub">Responde por regras, com os dados do hospital e a base de conhecimento. Ainda não usa inteligência artificial. Em emergência, ligue 192.</p>
+    <p class="sub" id="sb-estado" role="status"></p>
     <div id="vazio"><p>Comece por um exemplo:</p><div id="exemplos"></div></div>
     <div id="conversa" role="log" aria-live="polite" aria-label="Conversa"></div>
     <form id="f-chat" autocomplete="off">
       <label for="pergunta" class="so-leitor">Sua pergunta</label>
-      <input id="pergunta" maxlength="300" placeholder="Ex.: ocupação da maternidade em junho">
+      <input id="pergunta" maxlength="300" placeholder="Ex.: tratamento da sepse">
       <button class="acao forte" type="submit">Perguntar</button>
     </form>
   </section>
 </main>
 <div id="dica" hidden></div>
+<script id="saber" type="application/json">__SABER__</script>
 <script id="carga" type="application/json">__CARGA__</script>
 <script>
 'use strict';
@@ -560,15 +563,15 @@ let espera; addEventListener('resize', () => { clearTimeout(espera); espera = se
 /* chat: interpreta a pergunta por regras e calcula com os mesmos dados do painel. Não usa IA. */
 const limpo = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%\s]/g, ' ').replace(/\s+/g, ' ').trim();
 const R$ = v => 'R$ ' + nf(v), FATOS = {
-  censo: {t: 'fact_censo_diario', dia: 0, unidade: 1}, alta: {t: 'fact_internacao', dia: 7, unidade: 2, convenio: 3},
-  entrada: {t: 'fact_internacao', dia: 6, unidade: 2, convenio: 3},
-  custo: {t: 'fact_custo', dia: 0, unidade: 1}, ps: {t: 'fact_atendimento_ps', dia: 1, convenio: 3, risco: 5},
+  censo: {t: 'fact_censo_diario', dia: 0, unidade: 1}, alta: {t: 'fact_internacao', dia: 7, unidade: 2, convenio: 3, doenca: 4},
+  entrada: {t: 'fact_internacao', dia: 6, unidade: 2, convenio: 3, doenca: 4},
+  custo: {t: 'fact_custo', dia: 0, unidade: 1}, ps: {t: 'fact_atendimento_ps', dia: 1, convenio: 3, doenca: 4, risco: 5},
   cirurgia: {t: 'fact_cirurgia', dia: 2, unidade: l => (unInt().get(l[1]))}, estoque: {t: 'fact_estoque_mensal', dia: 0, item: 1}};
 let cacheInt = null;
 function unInt() { if (!cacheInt || cacheInt.d !== D.fact_internacao) cacheInt = {d: D.fact_internacao, m: new Map(D.fact_internacao.map(x => [x[0], x[2]]))}; return cacheInt.m; }
 function linhasDe(nome, f) {
-  const F = FATOS[nome], a = f.ini * 100 + 1, b = f.fim * 100 + 31, ds = ['unidade', 'convenio', 'risco', 'item'].filter(d => f[d] != null);
-  return D[F.t].filter(l => l[F.dia] != null && l[F.dia] >= a && l[F.dia] <= b && ds.every(d => (typeof F[d] === 'function' ? F[d](l) : l[F[d]]) === f[d]));
+  const F = FATOS[nome], a = f.ini * 100 + 1, b = f.fim * 100 + 31, ds = ['unidade', 'convenio', 'risco', 'item'].filter(d => f[d] != null), cids = f.doenca == null ? null : [].concat(f.doenca);
+  return D[F.t].filter(l => l[F.dia] != null && l[F.dia] >= a && l[F.dia] <= b && (!cids || cids.includes(l[F.doenca])) && ds.every(d => (typeof F[d] === 'function' ? F[d](l) : l[F[d]]) === f[d]));
 }
 const custoItem = () => new Map(D.dim_item.map(i => [i[0], i[3]]));
 function voltas(altas) {
@@ -576,7 +579,7 @@ function voltas(altas) {
   return altas.filter(x => ent.get(x[1]).some(y => y[0] !== x[0] && y[6] >= x[7] && nDia(y[6]) - nDia(x[7]) <= 30)).length;
 }
 const diasNo = f => dias.filter(d => d >= f.ini * 100 + 1 && d <= f.fim * 100 + 31).length;
-const taxaDe = (n, d) => ({n, d, v: razao(n, d), oculto: n > 0 && n < 3}), conta = n => ({v: n, oculto: n > 0 && n < 3});
+const taxaDe = (n, d) => ({n, d, v: razao(n, d), oculto: n > 0 && n < 3}), conta = n => ({v: n, oculto: n > 0 && n < 3}), contaD = (n, f) => f.doenca == null ? {v: n} : conta(n);
 /* a ordem importa: o primeiro que combinar com a pergunta vence */
 const IND = [
   {id: 'custo_pd', re: /custo (medio )?(por|do|de) (paciente|dia|diaria)|custo medio|diaria|gasto por (paciente|dia)/, n: 'Custo por paciente-dia', fmt: R$, dims: ['unidade', 'mes'], tb: 'fact_custo, fact_censo_diario',
@@ -588,23 +591,23 @@ const IND = [
   {id: 'ruptura', re: /ruptura|falta|em falta|estoque/, n: 'Ruptura de estoque', fmt: v => nf(v) + ' dias em falta', dims: ['item', 'mes'], tb: 'fact_estoque_mensal', regra: 'soma dos dias em que cada item ficou em falta', f: f => ({v: soma(linhasDe('estoque', f), l => l[7])})},
   {id: 'canceladas', re: /cancel/, n: 'Cancelamento de cirurgias', fmt: pct, dims: ['unidade', 'mes'], tb: 'fact_cirurgia, fact_internacao', regra: 'cirurgias canceladas divididas pelas agendadas', un: ['canceladas', 'cirurgias agendadas'], f: f => { const l = linhasDe('cirurgia', f); return taxaDe(l.filter(x => x[6]).length, l.length); }},
   {id: 'cirurgias', re: /cirurgias|operac(ao|oes)|procedimentos? cirurgic/, n: 'Cirurgias realizadas', fmt: v => nf(v), dims: ['unidade', 'mes'], tb: 'fact_cirurgia, fact_internacao', regra: 'cirurgias agendadas menos as canceladas', f: f => ({v: linhasDe('cirurgia', f).filter(x => !x[6]).length})},
-  {id: 'espera', re: /espera|demora/, n: 'Espera média no pronto-socorro', fmt: v => nf(v) + ' min', dims: ['risco', 'mes', 'convenio'], tb: 'fact_atendimento_ps', regra: 'média dos minutos de espera por atendimento', f: f => { const l = linhasDe('ps', f); return {v: razao(soma(l, x => x[6]), l.length), det: `${nf(l.length)} atendimentos`}; }},
-  {id: 'ps', re: /pronto socorro|atendimentos?|emergencia|\bps\b/, n: 'Atendimentos no pronto-socorro', fmt: v => nf(v), dims: ['risco', 'mes', 'convenio'], tb: 'fact_atendimento_ps', regra: 'contagem de atendimentos', f: f => ({v: linhasDe('ps', f).length})},
-  {id: 'reinternacao', re: /reintern|readmiss|voltaram/, n: 'Reinternação em 30 dias', fmt: pct, dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'saídas seguidas de nova entrada do mesmo paciente em até 30 dias, divididas por todas as saídas', un: ['reinternações', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(voltas(l), l.length); }},
-  {id: 'mortalidade', re: /mortalidade/, n: 'Mortalidade', fmt: pct, dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'óbitos divididos por saídas, sem ajuste de risco', un: ['óbitos', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(l.filter(x => x[8] === 'Óbito').length, l.length); }},
-  {id: 'obitos', re: /obitos?|mortes?|morreram|falec/, n: 'Óbitos', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'saídas com tipo de alta Óbito', f: f => conta(linhasDe('alta', f).filter(x => x[8] === 'Óbito').length)},
+  {id: 'espera', re: /espera|demora/, n: 'Espera média no pronto-socorro', fmt: v => nf(v) + ' min', dims: ['risco', 'mes', 'convenio', 'doenca'], tb: 'fact_atendimento_ps', regra: 'média dos minutos de espera por atendimento', f: f => { const l = linhasDe('ps', f); return {v: razao(soma(l, x => x[6]), l.length), det: `${nf(l.length)} atendimentos`}; }},
+  {id: 'ps', re: /pronto socorro|atendimentos?|emergencia|\bps\b/, n: 'Atendimentos no pronto-socorro', fmt: v => nf(v), dims: ['risco', 'mes', 'convenio', 'doenca'], tb: 'fact_atendimento_ps', regra: 'contagem de atendimentos', f: f => contaD(linhasDe('ps', f).length, f)},
+  {id: 'reinternacao', re: /reintern|readmiss|voltaram/, n: 'Reinternação em 30 dias', fmt: pct, dims: ['unidade', 'mes', 'convenio', 'doenca'], tb: 'fact_internacao', regra: 'saídas seguidas de nova entrada do mesmo paciente em até 30 dias, divididas por todas as saídas', un: ['reinternações', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(voltas(l), l.length); }},
+  {id: 'mortalidade', re: /mortalidade/, n: 'Mortalidade', fmt: pct, dims: ['unidade', 'mes', 'convenio', 'doenca'], tb: 'fact_internacao', regra: 'óbitos divididos por saídas, sem ajuste de risco', un: ['óbitos', 'saídas'], f: f => { const l = linhasDe('alta', f); return taxaDe(l.filter(x => x[8] === 'Óbito').length, l.length); }},
+  {id: 'obitos', re: /obitos?|mortes?|morreram|falec/, n: 'Óbitos', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio', 'doenca'], tb: 'fact_internacao', regra: 'saídas com tipo de alta Óbito', f: f => conta(linhasDe('alta', f).filter(x => x[8] === 'Óbito').length)},
   {id: 'permanencia', re: /permanencia|tempo (medio )?(de )?intern|dias internad|quanto tempo/, n: 'Permanência média', fmt: v => nf(v, 1) + ' dias', dims: ['unidade', 'mes'], tb: 'fact_censo_diario, fact_internacao', regra: 'pacientes-dia divididos por saídas', f: f => { const n = soma(linhasDe('censo', f), l => l[2]), d = linhasDe('alta', f).length; return {v: razao(n, d), det: `${nf(n)} pacientes-dia e ${nf(d)} saídas`}; }},
   {id: 'ocupacao', re: /ocupa|lotac|lotad|cheia|leitos?/, n: 'Ocupação', fmt: pct, dims: ['unidade', 'mes'], tb: 'fact_censo_diario', regra: 'pacientes-dia divididos por leitos-dia', f: f => { const l = linhasDe('censo', f), n = soma(l, x => x[2]), d = soma(l, x => x[3]); return {v: razao(n, d), det: `${nf(n)} pacientes-dia em ${nf(d)} leitos-dia`}; }},
   {id: 'pacientes_dia', re: /pacientes? dia/, n: 'Pacientes-dia', fmt: v => nf(v), dims: ['unidade', 'mes'], tb: 'fact_censo_diario', regra: 'soma dos pacientes presentes à meia-noite', f: f => ({v: soma(linhasDe('censo', f), l => l[2])})},
   {id: 'custo', re: /custos?|gastos?|gastou|despesas?/, n: 'Custo total', fmt: R$, dims: ['unidade', 'mes'], tb: 'fact_custo', regra: 'soma dos custos lançados', f: f => ({v: soma(linhasDe('custo', f), l => l[3])})},
-  {id: 'internacoes', re: /internac|internad|admiss|entradas?/, n: 'Internações', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'entradas de pacientes no período', f: f => ({v: linhasDe('entrada', f).length})},
-  {id: 'saidas', re: /saidas?|altas?\b|pacientes/, n: 'Saídas', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio'], tb: 'fact_internacao', regra: 'internações encerradas no período, incluindo óbitos e transferências', f: f => ({v: linhasDe('alta', f).length})},
+  {id: 'internacoes', re: /internac|internad|\bintern(a|am|ou|aram)\b|admiss|entradas?/, n: 'Internações', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio', 'doenca'], tb: 'fact_internacao', regra: 'entradas de pacientes no período', f: f => contaD(linhasDe('entrada', f).length, f)},
+  {id: 'saidas', re: /saidas?|altas?\b|pacientes/, n: 'Saídas', fmt: v => nf(v), dims: ['unidade', 'mes', 'convenio', 'doenca'], tb: 'fact_internacao', regra: 'internações encerradas no período, incluindo óbitos e transferências', f: f => contaD(linhasDe('alta', f).length, f)},
 ];
-const DIMS = {unidade: /\b(unidades?|setor(es)?|alas?)\b/, mes: /\b(por mes|cada mes|mes a mes|qual (o )?mes|que mes|mes com|mes teve|quais meses|em que mes|mensal|meses|evolucao|tendencia|ao longo)\b/, convenio: /\b(convenios?|operadoras?|planos?|fonte pagadora)\b/,
+const DIMS = {doenca: /\b(doencas?|cid|diagnosticos?)\b/, unidade: /\b(unidades?|setor(es)?|alas?)\b/, mes: /\b(por mes|cada mes|mes a mes|qual (o )?mes|que mes|mes com|mes teve|quais meses|em que mes|mensal|meses|evolucao|tendencia|ao longo)\b/, convenio: /\b(convenios?|operadoras?|planos?|fonte pagadora)\b/,
   risco: /\b(riscos?|classificacao|cor|cores)\b/, item: /\b(itens|item|materia(l|is)|medicamentos?|remedios?|produtos?|insumos?)\b/};
-const DNOME = {unidade: 'unidade', mes: 'mês', convenio: 'convênio', risco: 'risco', item: 'item'};
+const DNOME = {unidade: 'unidade', mes: 'mês', convenio: 'convênio', risco: 'risco', item: 'item', doenca: 'doença'};
 const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|cid|diagnosticos?|doencas?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
+const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
 const VOCAB = ('ocupacao permanencia mortalidade reinternacao reinternacoes internacao internacoes custo custos paciente pacientes media medio medica medico medicos unidade unidades convenio convenios ' +
   'saidas altas obitos cirurgias cirurgia cirurgica canceladas espera atendimento atendimentos socorro pronto estoque ruptura falta faltou consumo consumiu perdas cobertura risco itens material medicamento ' +
   'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda leitos quantos quantas ' + MESES.join(' ')).split(' ');
@@ -646,7 +649,7 @@ function periodo_(q) {
   return ano || /\b(ano|periodo todo|todo o periodo|todos os meses|geral)\b/.test(q) ? {...todo} : null;
 }
 let ctx = null;
-const EXEMPLOS = ['Qual foi a ocupação da UTI Adulto em março?', 'Qual unidade tem o maior custo por paciente-dia?', 'Mostre a mortalidade por mês', 'Quais itens mais faltaram no estoque?', 'Espera no pronto-socorro por risco', 'As conexões estão funcionando?'];
+const EXEMPLOS = ['Analise o hospital e diga o que fazer', 'Tudo sobre sepse', 'Preço da ceftriaxona 1 g', 'Como reduzir a reinternação?', 'Qual unidade tem o maior custo por paciente-dia?', 'Quais doenças mais internam?', 'Quanto o SUS paga por apendicite?', 'O que você sabe?'];
 const eBom = f => f.ini === f.fim ? `em ${mesNome(f.ini)}` : `de ${mesNome(f.ini)} a ${mesNome(f.fim)}`;
 function responder(pergunta) {
   const q = corrigir(limpo(pergunta)), diz = (texto, mais) => ({texto, ...mais});
@@ -669,12 +672,15 @@ function responder(pergunta) {
   const p = periodo_(q); if (p && p.erro) return diz(p.erro);
   const us = achar(q, 'dim_unidade', 1), cs = achar(q, 'dim_convenio', 1), its = achar(q, 'dim_item', 1),
     usaItem = (ind || (ctx && ctx.ind) || {dims: []}).dims.includes('item'), rs = ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'].filter(r => new RegExp(`\\b${limpo(r)}\\b`).test(q)).map(r => ({id: r, n: r}));
-  let grupo = Object.keys(DIMS).find(d => DIMS[d].test(q)); const segue = ctx && (!ind || /^e\b/.test(q)), algo = p || us.length || cs.length || its.length || rs.length || grupo;
+  const cit = casar(q, 'doencas')[0], doe = cit ? (c => c.length ? [{id: c.map(l => l[0]), n: c.map(l => l[2]).join(' e ')}] : [])(cidsDe(cit.x)) : [];
+  if (!ind && doe.length && /\b(quant[oa]s?|numero|total|casos)\b/.test(q)) ind = indic('internacoes');
+  if (cit && !doe.length && (ind || /\b(quant[oa]s?|casos)\b/.test(q))) return diz(`Não há casos de ${cit.x.nome.toLowerCase()} nestes dados.`, {sugestoes: [`Tudo sobre ${cit.x.nome.toLowerCase()}`]});
+  let grupo = Object.keys(DIMS).find(d => DIMS[d].test(q)); const segue = ctx && (!ind || /^e\b/.test(q)), algo = p || us.length || cs.length || its.length || rs.length || doe.length || grupo;
   // "cirúrgica" pode ser a clínica ou a máscara: fora de estoque, só vale a palavra que não é nome de unidade
   if (!usaItem) its.splice(0, its.length, ...its.filter(i => i.p.split(' ').some(p => p.length > 3 && !/\d/.test(p) && p !== 'procedimento' && q.split(' ').includes(p) && !D.dim_unidade.some(u => limpo(u[1]).split(' ').includes(p)))));
   if (ind && !ind.dims.includes('unidade') && us.length && !/\b(unidade|uti|clinica|maternidade)\b/.test(q)) us.length = 0;
   if (!ind) { if (!ctx || !algo) return diz('Não entendi qual indicador você quer. Tente uma destas perguntas ou escreva "ajuda".', {sugestoes: EXEMPLOS.slice(0, 4)}); ind = ctx.ind; }
-  const todo = {ini: Math.floor(dias[0] / 100), fim: Math.floor(dias.at(-1) / 100)}, sel = {unidade: us, convenio: cs, item: its, risco: rs};
+  const todo = {ini: Math.floor(dias[0] / 100), fim: Math.floor(dias.at(-1) / 100)}, sel = {unidade: us, convenio: cs, item: its, risco: rs, doenca: grupo === 'doenca' && !doe.length ? [] : doe};
   let lista = p && p.lista; const per = p || (segue ? {ini: ctx.f.ini, fim: ctx.f.fim} : todo), f = {ini: per.ini, fim: per.fim}, nomes = [];
   if (segue && !p && ctx.lista) lista = ctx.lista;
   if (grupo && sel[grupo] && sel[grupo].length === 1) grupo = null;
@@ -697,29 +703,40 @@ function responder(pergunta) {
   }
   const ams = [...new Set(dias.map(d => Math.floor(d / 100)))].filter(a => a >= f.ini && a <= f.fim && (!lista || lista.includes(a)));
   const tipo = grupo === 'item' && !varios ? (/\b(medicament|remedio)/.test(q) ? 'Medicamento' : /\bmateria(l|is)\b/.test(q) ? 'Material' : null) : null;
-  const membros = grupo === 'mes' ? ams.map(a => ({n: mesNome(a), f: {...f, ini: a, fim: a}})) : (varios === grupo ? sel[grupo] : grupo === 'risco' ? ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'].map(r => ({id: r, n: r})) : D['dim_' + grupo].filter(l => !tipo || l[2] === tipo).map(l => ({id: l[0], n: l[1]}))).map(x => ({n: x.n, f: {...f, [grupo]: x.id}}));
+  const membros = grupo === 'mes' ? ams.map(a => ({n: mesNome(a), f: {...f, ini: a, fim: a}})) : (varios === grupo ? sel[grupo] : grupo === 'risco' ? ['Vermelho', 'Laranja', 'Amarelo', 'Verde', 'Azul'].map(r => ({id: r, n: r})) : grupo === 'doenca' ? D.dim_cid.map(l => ({id: l[0], n: l[2]})) : D['dim_' + grupo].filter(l => !tipo || l[2] === tipo).map(l => ({id: l[0], n: l[1]}))).map(x => ({n: x.n, f: {...f, [grupo]: x.id}}));
   let its_ = membros.map(m => { const r = ind.f(m.f); return {n: m.n, v: r.oculto ? null : r.v, t: r.oculto ? 'suprimido' : null}; });
   const validos = its_.filter(i => i.v != null).sort((a, b) => menor ? a.v - b.v : b.v - a.v);
   if (!validos.length) return diz(`Não há valores para mostrar de ${ind.n.toLowerCase()}${onde} ${eBom(f)}.`, base);
   const ocultos = its_.filter(i => i.t).length, semTopo = ocultos && !validos[0].v && !menor;
-  const topo = validos.filter(i => i.v === validos[0].v), corta = grupo === 'item' && !varios ? 8 : 99;
+  const topo = validos.filter(i => i.v === validos[0].v), corta = (grupo === 'item' || grupo === 'doenca') && !varios ? 8 : 99;
   if (grupo !== 'mes' && grupo !== 'risco') its_ = [...validos, ...its_.filter(i => i.v == null)].slice(0, corta);
   const quem = topo.length > 3 ? `${topo.length} empatados` : topo.map(t => t.n).join(' e ');
   return diz(`${ind.n}${onde} por ${DNOME[grupo]}${tipo ? `, só ${tipo.toLowerCase()}` : ''}, ${lista ? 'em ' + lista.map(mesNome).join(' e ') : eBom(f)}. ` + (semTopo ? 'Nenhum chegou a 3 casos.' : `O ${menor ? 'menor' : 'maior'} valor${ocultos ? ' entre os que podem ser mostrados' : ''} foi ${ind.fmt(validos[0].v)}, ${topo.length > 3 ? 'com ' : grupo === 'mes' ? 'em ' : 'de '}${quem}.`),
-    {...base, det: corta === 8 && membros.length > 8 ? `Mostrando ${its_.length} de ${membros.length} itens.` : ocultos ? 'Valores com 1 ou 2 casos ficam suprimidos para proteger o paciente.' : '', graf: {itens: its_, fmt: ind.fmt, cab: [DNOME[grupo][0].toUpperCase() + DNOME[grupo].slice(1), ind.n]}});
+    {...base, det: corta === 8 && membros.length > 8 ? `Mostrando ${its_.length} de ${membros.length}.${ocultos ? ' Valores com 1 ou 2 casos ficam suprimidos.' : ''}` : ocultos ? 'Valores com 1 ou 2 casos ficam suprimidos para proteger o paciente.' : '', graf: {itens: its_, fmt: ind.fmt, cab: [DNOME[grupo][0].toUpperCase() + DNOME[grupo].slice(1), ind.n]}});
 }
+__SABER_JS__
 /* só as perguntas ficam guardadas, neste navegador; as respostas são recalculadas */
 const CHAVE = 'laboratorio-hospitalar-perguntas'; let perguntas = [], reaberto = false;
 const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(perguntas.slice(-30))); } catch { /* navegador sem armazenamento */ } };
-function perguntar(texto, rola = true) {
-  const t = texto.trim().slice(0, 300); if (!t) return;
-  const r = responder(t), caixa = el('div', {className: 'resp'}, el('p', {className: 'frase'}, r.texto));
+function preencher(caixa, r) {
+  caixa.replaceChildren(el('p', {className: 'frase'}, r.texto));
   if (r.det) caixa.append(el('p', {}, r.det));
-  const eu = el('div', {className: 'perg'}, t); $('conversa').append(eu, caixa); $('vazio').hidden = true; $('b-limpar').hidden = false;
+  for (const [t, ...ps] of r.partes || []) caixa.append(el('div', {className: 'parte'}, el('h3', {}, t), ...ps.filter(Boolean).map(p => el('p', {}, p))));
   if (r.graf) { const g = el('div', {className: 'graf'}); caixa.append(g); g.redesenhar = () => barras(g, r.graf.itens, r.graf.fmt, r.graf.cab); g.redesenhar(); }
   if (r.tab) caixa.append(el('div', {className: 'rolar'}, tabela(...r.tab)));
+  for (const [t, cab, ls] of r.extras || []) caixa.append(el('details', {}, el('summary', {}, t), el('div', {className: 'rolar'}, tabela(cab, ls))));
   if (r.nota) caixa.append(el('p', {className: 'sub'}, r.nota));
-  if (r.sugestoes) caixa.append(chips(r.sugestoes));
+  if (r.sugestoes && r.sugestoes.length) caixa.append(chips(r.sugestoes));
+}
+const responderTudo = t => saber(t) || responder(t);
+function perguntar(texto, rola = true) {
+  const t = texto.trim().slice(0, 300); if (!t) return;
+  const caixa = el('div', {className: 'resp'}), eu = el('div', {className: 'perg'}, t), r = responderTudo(t);
+  $('conversa').append(eu, caixa); $('vazio').hidden = true; $('b-limpar').hidden = false;
+  if (r.baixar) {
+    preencher(caixa, {texto: 'Consultando a tabela oficial…'});
+    baixar(r.baixar).then(() => preencher(caixa, responderTudo(t)), e => preencher(caixa, {texto: `Não consegui consultar: ${e.message}.`}));
+  } else preencher(caixa, r);
   perguntas.push(t); if (rola) { guardar(); eu.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 }
 const chips = xs => el('div', {className: 'chips'}, ...xs.map(x => el('button', {type: 'button', className: 'acao', onclick: () => perguntar(x)}, x)));
@@ -762,7 +779,7 @@ function listar() {
 }
 $('b-reler').onclick = lerGithub;
 tudo();
-if (location.protocol.startsWith('http')) lerGithub();
+if (location.protocol.startsWith('http')) { lerGithub(); lerSaber(); }
 else { $('gh-estado').textContent = 'Página aberta do computador: usando a cópia embutida. A leitura do GitHub funciona no site publicado.'; $('b-reler').disabled = true; }
 </script>
 </body>

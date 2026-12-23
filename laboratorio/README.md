@@ -22,16 +22,20 @@ O repositório é público: não coloque dados reais de pacientes.
 
 ## Chat
 
-Responde sobre 18 indicadores por unidade, mês, convênio, risco ou item, com cálculo direto das tabelas.
+Responde sobre 18 indicadores por unidade, mês, convênio, doença, risco ou item, com cálculo direto das tabelas.
 Funciona por regras, **sem inteligência artificial**: quando não entende, diz que não entendeu.
 As perguntas ficam guardadas só no navegador de quem usa.
+
+O chat também consulta a base de conhecimento da pasta [`conhecimento/`](conhecimento/README.md): doenças,
+exames, medicamentos com preço, tabela do SUS, indicadores, equipe e o que fazer em cada problema.
 
 ## Arquivos
 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | Tela pronta, com os dados embutidos (gerada, não edite) |
-| `tela.html` | Código da tela |
+| `tela.html`, `saber.js` | Código da tela e da base de conhecimento |
+| `conhecimento/` | Base de conhecimento, tabelas oficiais e arquivo para IA |
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
 | `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |
 | `fonte.woff2` | Fonte Atkinson Hyperlegible Next, licença OFL em `fonte-LICENSE.txt` |
@@ -54,7 +58,7 @@ python laboratorio/testar_conexoes.py
 python -m pytest -q laboratorio
 ```
 
-A tela é testada com `node laboratorio/teste_tela.js` (precisa do Playwright).
+A tela é testada com `node laboratorio/teste_tela.js` e `node laboratorio/teste_conhecimento.js` (precisam do Playwright).
 
 ## Regras a validar com o hospital
 

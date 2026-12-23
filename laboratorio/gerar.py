@@ -303,7 +303,11 @@ def main():
                         for k, (d, pk, cols) in MODELO.items()}, "dados": t}
     js = json.dumps(carga, ensure_ascii=False, separators=(",", ":"), default=str).replace("<", "\\u003c")
     html = (AQUI / "tela.html").read_text(encoding="utf-8")
-    html = html.replace("__CARGA__", js).replace(
+    sys.path.insert(0, str(AQUI / "conhecimento"))
+    import montar
+    saber = json.dumps(montar.para_tela(*montar.carregar()), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    html = html.replace("__SABER_JS__", (AQUI / "saber.js").read_text(encoding="utf-8"))
+    html = html.replace("__SABER__", saber).replace("__CARGA__", js).replace(
         "__FONTE__", "data:font/woff2;base64," + b64encode((AQUI / "fonte.woff2").read_bytes()).decode())
     (AQUI / "index.html").write_text(html, encoding="utf-8")
     print({k: len(v) for k, v in t.items()})

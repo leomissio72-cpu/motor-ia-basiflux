@@ -1,0 +1,30 @@
+{
+  "cid10": {
+    "fonte": "Ministerio da Saude / DATASUS - CID-10 revisao 2008",
+    "versao": "2008",
+    "publicado": "2014-10-13",
+    "url": "http://www2.datasus.gov.br/cid10/V2008/downloads/CID10CSV.zip",
+    "registros": 14233
+  },
+  "sigtap": {
+    "fonte": "Ministerio da Saude / DATASUS - SIGTAP (Tabela Unificada)",
+    "versao": "2026.08",
+    "publicado": "2026-08-14",
+    "url": "ftp://ftp2.datasus.gov.br/pub/sistemas/tup/downloads/TabelaUnificada_202608_v2608141139.zip",
+    "registros": 5023
+  },
+  "tuss": {
+    "fonte": "ANS - Terminologia Unificada da Saude Suplementar (Dados Abertos, PDA 049)",
+    "versao": "2026.06.26",
+    "publicado": "2026-06-26",
+    "url": "https://dadosabertos.ans.gov.br/FTP/PDA/terminologia_unificada_saude_suplementar_TUSS-049/pda-049-tuss.zip",
+    "registros": 5966
+  },
+  "medicamentos": {
+    "fonte": "CMED/Anvisa, lista de preços máximos ao consumidor",
+    "versao": "2026-12-09",
+    "publicado": "2026-12-09",
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos/arquivos/lista_pmc_20261209_150724390.xlsx/@@download/file",
+    "registros": 27076
+  }
+}
