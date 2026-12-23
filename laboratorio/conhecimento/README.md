@@ -20,8 +20,9 @@ CSV separado por `;`. Vários valores na mesma célula usam `|`. O site relê es
 | `imagens.csv` | 27 roteiros de leitura de exame de imagem e de ECG |
 | `faixas.csv` | 24 faixas de adulto usadas para comparar valores de exame |
 
-Os números da Anahp, a RDC 7/2010, a Emenda 141/2026 e a Resolução CFM 2.454/2026 foram conferidos só por busca,
-sem abrir o documento original. Confirme antes de usar em decisão ou contrato.
+Lidos no original: Observatório Anahp 2026, Parecer Normativo Cofen 1/2024, Resoluções CFM 2.454/2026 e 2.472/2026.
+Conferidos só por busca, porque o site recusou o acesso: RDC 7/2010, Emenda 141/2026 e as leis. Confirme antes de usar.
+Os textos completos estão em [`../biblioteca/`](../biblioteca/).
 
 ## Contas do chat (`decisao.js`)
 

@@ -1,5 +1,6 @@
 """python -m pytest -q laboratorio"""
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -99,3 +100,34 @@ def test_conexoes_json_igual_ao_modelo():
     assert set(con["tabelas"]) == set(MODELO)
     assert all((c.AQUI / f).is_file() for f in con["tabelas"].values())
     assert [(r["de"], r["para"].split(".")[0]) for r in con["relacoes"]] == [(f"{a}.{b}", r) for a, b, r in c.fks()]
+
+
+def test_biblioteca_existe_com_fonte_e_licenca():
+    b = c.AQUI / "biblioteca"
+    cat = json.loads((b / "catalogo.json").read_text(encoding="utf-8"))
+    docs = cat["docs"]
+    assert len(docs) > 1500 and len({d[0] for d in docs}) == len(docs)
+    assert {a.relative_to(b).with_suffix("").as_posix() for a in b.rglob("*.md") if a.name != "README.md"} == {d[0] for d in docs}
+    for nome, titulo, fonte, ano, kb, url, pdf, _, licenca in docs:
+        assert titulo and fonte and (nome.startswith("novos/") or (licenca and url.startswith("https://"))), nome
+        assert not ano or 1980 <= int(ano) <= 2027, (nome, ano)
+        assert not pdf or (b / nome).with_name(pdf).exists(), pdf
+    assert max(cat["unidades"]) == len(docs) - 1
+    assert sum(a.stat().st_size for a in b.rglob("*") if a.is_file()) < 700e6
+
+
+def test_biblioteca_acha_termo_no_documento_certo():
+    sys.path.insert(0, str(c.AQUI / "biblioteca"))
+    import importlib.util
+    esp = importlib.util.spec_from_file_location("bib_montar", c.AQUI / "biblioteca" / "montar.py")
+    m = importlib.util.module_from_spec(esp)
+    esp.loader.exec_module(m)
+    cat = json.loads((c.AQUI / "biblioteca" / "catalogo.json").read_text(encoding="utf-8"))
+    for termo, no_titulo in (("sepse", "sepse"), ("paliativos", "paliativos"), ("quedas", "quedas")):
+        t = m.termos(termo)[0]
+        k = t[:3] if t[:2] in cat["partidas"] else t[:2]
+        l, u, achou = json.loads((c.AQUI / "biblioteca" / "busca" / f"{k}.json").read_text(encoding="utf-8"))[t], 0, set()
+        for i in range(1, len(l), 2):
+            u += l[i]
+            achou.add(cat["docs"][cat["unidades"][u]][1].lower())
+        assert any(no_titulo in x for x in achou), termo

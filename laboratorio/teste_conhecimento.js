@@ -25,7 +25,7 @@ print(json.dumps(dict(
   const abre = async () => { await p.goto(url); await p.waitForLoadState('networkidle'); await p.click('#a-chat'); };
   const pergunta = async q => {
     await p.fill('#pergunta', q); await p.press('#pergunta', 'Enter');
-    await p.waitForFunction(() => !/^Consultando/.test([...document.querySelectorAll('.resp .frase')].at(-1).textContent));
+    await p.waitForFunction(() => !/^(Consultando|Procurando)/.test([...document.querySelectorAll('.resp .frase')].at(-1).textContent));
     return (await p.locator('.resp').last().textContent()).replace(/\u00a0/g, ' ');
   };
   await abre(); assert.equal(await p.textContent('#sb-estado'), '');

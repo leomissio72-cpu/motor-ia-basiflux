@@ -109,9 +109,12 @@ button.tab:hover{border-color:var(--serie)}
 .parte{margin-top:16px}.parte h3{margin:0 0 2px;font-size:1rem}.resp details{margin-top:14px}.resp td{white-space:normal;vertical-align:top;min-width:96px}
 #f-chat{position:sticky;bottom:0;display:flex;gap:10px;padding:16px 0;margin-top:16px;background:var(--fundo)}
 #pergunta{flex:1;min-width:0;min-height:50px;padding:8px 16px;border:1px solid var(--tinta2);border-radius:8px;background:var(--folha)}
+blockquote{margin:6px 0;padding-left:14px;border-left:3px solid var(--linha);max-width:75ch;overflow-wrap:anywhere}
+.cresce{flex:1 1 260px}.cresce input{min-height:46px;padding:6px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--folha);width:100%}
+#bib-lista{list-style:none;margin:14px 0 0}#bib-lista li{padding:12px 0;border-top:1px solid var(--grade);overflow-wrap:anywhere}#bib-lista li:first-child{border:0;padding-top:0}#bib-lista strong{display:block;font-weight:600}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1000px){.planta{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.nums div:nth-child(4){border:0}}
-@media(max-width:760px){.largo{padding-left:16px;padding-right:16px}nav{width:100%}nav button{flex:1;padding:8px 6px;font-size:.95rem}
+@media(max-width:760px){.largo{padding-left:16px;padding-right:16px}nav{width:100%}nav button{flex:1 0 auto;padding:8px 7px;font-size:.88rem}
 #alas{gap:8px}.ala{flex:1 1 100%!important;padding:12px 14px}.cama{width:14px;height:19px;border-radius:3px;}.camas{gap:4px}
 .grade>.g4,.grade>.g2,.grade>*{grid-column:1/-1}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{border:0;padding:2px 16px}.nums span{min-height:0}
 .folha{padding:18px 16px}.modelo{gap:36px}.fato{padding:12px}.fato li{display:block;font-size:.92rem;overflow-wrap:anywhere}.fato li small{margin-left:6px}.tab{padding:10px;font-size:.92rem;overflow-wrap:anywhere}
@@ -129,6 +132,7 @@ button.tab:hover{border-color:var(--serie)}
       <button role="tab" id="a-modelo" aria-controls="modelo" aria-selected="false" tabindex="-1">Tabelas</button>
       <button role="tab" id="a-conexoes" aria-controls="conexoes" aria-selected="false" tabindex="-1">Conexões</button>
       <button role="tab" id="a-chat" aria-controls="chat" aria-selected="false" tabindex="-1">Chat</button>
+      <button role="tab" id="a-biblioteca" aria-controls="biblioteca" aria-selected="false" tabindex="-1">Biblioteca</button>
     </nav>
   </div>
   <div class="planta largo" id="planta">
@@ -208,6 +212,14 @@ button.tab:hover{border-color:var(--serie)}
       <input id="pergunta" maxlength="300" placeholder="Ex.: tratamento da sepse">
       <button class="acao forte" type="submit">Perguntar</button>
     </form>
+  </section>
+
+  <section id="biblioteca" role="tabpanel" aria-labelledby="a-biblioteca" hidden>
+    <h2>Biblioteca</h2>
+    <p>Diretrizes, manuais, normas, livros e artigos em texto completo, com licença aberta ou ato oficial. Para perguntar ao conteúdo, use o chat: "o que a diretriz diz sobre sepse".</p>
+    <div class="filtros"><label class="cresce">Título, autor ou fonte<input id="bib-q" type="search" placeholder="Ex.: hipertensão"></label><label>Pasta<select id="bib-pasta"></select></label></div>
+    <p class="sub" id="bib-estado" role="status"></p>
+    <ul id="bib-lista" class="folha"></ul>
   </section>
 </main>
 <div id="dica" hidden></div>
@@ -535,7 +547,7 @@ const abas = [...document.querySelectorAll('nav button')];
 function ir(b) {
   parar(); $('planta').hidden = b.id !== 'a-painel';
   for (const x of abas) { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !s; }
-  if (b.id === 'a-painel') painel(); if (b.id === 'a-modelo') estrela(); if (b.id === 'a-chat') abrirChat();
+  if (b.id === 'a-painel') painel(); if (b.id === 'a-modelo') estrela(); if (b.id === 'a-chat') abrirChat(); if (b.id === 'a-biblioteca') abrirBiblioteca();
 }
 abas.forEach((b, i) => { b.onclick = () => ir(b); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = abas[(i + d + abas.length) % abas.length]; n.focus(); ir(n); } }; });
 let filme = null;
@@ -610,7 +622,7 @@ const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho
 const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|pessoal|folha|salarios?|energia|agua|aluguel|hora|turno|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
 const VOCAB = ('ocupacao permanencia mortalidade reinternacao reinternacoes internacao internacoes custo custos paciente pacientes media medio medica medico medicos unidade unidades convenio convenios ' +
   'saidas altas obitos cirurgias cirurgia cirurgica canceladas espera atendimento atendimentos socorro pronto estoque ruptura falta faltou consumo consumiu perdas cobertura risco itens material medicamento ' +
-  'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda leitos quantos quantas ' + MESES.join(' ')).split(' ');
+  'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda aguda agudo leitos quantos quantas ' + MESES.join(' ')).split(' ');
 function distancia(a, b) {
   let p = Array.from({length: b.length + 1}, (_, i) => i);
   for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; }
@@ -725,10 +737,15 @@ function preencher(caixa, r) {
   if (r.graf) { const g = el('div', {className: 'graf'}); caixa.append(g); g.redesenhar = () => barras(g, r.graf.itens, r.graf.fmt, r.graf.cab); g.redesenhar(); }
   if (r.tab) caixa.append(el('div', {className: 'rolar'}, tabela(...r.tab)));
   for (const [t, cab, ls] of r.extras || []) caixa.append(el('details', {}, el('summary', {}, t), el('div', {className: 'rolar'}, tabela(cab, ls))));
+  for (const f of r.fontes || []) caixa.append(fonteB(f));
   if (r.nota) caixa.append(el('p', {className: 'sub'}, r.nota));
   if (r.sugestoes && r.sugestoes.length) caixa.append(chips(r.sugestoes));
 }
-const responderTudo = t => saber(t) || responder(t);
+function responderTudo(t) {
+  const b = pedirBiblioteca(t); if (b) return b; const s = saber(t); if (s) return s; const r = responder(t);
+  /* o que as regras não entendem ainda pode estar em um documento */
+  return /^Não entendi/.test(r.texto) && termosB(t).length ? {busca: {q: t.replace(/[?!.]+$/, '').toLowerCase(), minimo: .75, senao: r}} : r;
+}
 function perguntar(texto, rola = true) {
   const t = texto.trim().slice(0, 300); if (!t) return;
   const caixa = el('div', {className: 'resp'}), eu = el('div', {className: 'perg'}, t), r = responderTudo(t);
@@ -736,7 +753,8 @@ function perguntar(texto, rola = true) {
   if (r.baixar) {
     preencher(caixa, {texto: 'Consultando a tabela oficial…'});
     baixar(r.baixar).then(() => preencher(caixa, responderTudo(t)), e => preencher(caixa, {texto: `Não consegui consultar: ${e.message}.`}));
-  } else preencher(caixa, r);
+  } else if (r.busca) { preencher(caixa, {texto: 'Procurando na biblioteca…'}); responderBusca(r.busca).then(x => preencher(caixa, x), e => preencher(caixa, r.busca.senao || {texto: `Não consegui abrir a biblioteca: ${e.message}.`})); }
+  else preencher(caixa, r);
   perguntas.push(t); if (rola) { guardar(); eu.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 }
 const chips = xs => el('div', {className: 'chips'}, ...xs.map(x => el('button', {type: 'button', className: 'acao', onclick: () => perguntar(x)}, x)));

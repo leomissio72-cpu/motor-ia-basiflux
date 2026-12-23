@@ -1,0 +1,82 @@
+---
+titulo: Critérios para encaminhamento do setor de urgência ao setor de retina e vítreo
+fonte: HC-UFMG/Ebserh
+autor: hospital sao geraldo
+ano: 2025
+licenca: CC BY-ND 3.0
+url: https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UOOT_387_Criterios_encaminhamento_setor_urgencia_setor_retina_vitreo_V01.pdf
+---
+
+## Página 1
+
+SUMÁRIO INTRODUÇÃO ......................................................................................................................................... 2 OBJETIVOS .............................................................................................................................................. 2 CRITÉRIOS DE ADMISSÃO....................................................................................................................... 2 FLUXOGRAMA ........................................................................................................................................ 3 ATRIBUIÇÕES, COMPETÊNCIAS E RESPONSABILIDADES ........................................................................ 4 CONCEITOS ............................................................................................................................................. 4 INVESTIGAÇÃO ....................................................................................................................................... 6 ATIVIDADES ESSENCIAIS......................................................................................................................... 7 CRITÉRIOS DE SAÍDA DO PROTOCOLO ................................................................................................... 7 MONITORAMENTO ................................................................................................................................ 7 CONFLITOS DE INTERESSE ...................................................................................................................... 7 REFERÊNCIAS.......................................................................................................................................... 7 SIGLAS .................................................................................................................................................... 8 HISTÓRICO DE REVISÃO ......................................................................................................................... 8
+
+## Página 2
+
+INTRODUÇÃO A necessidade de melhor estruturar o atendimento imediato de forma a torná-lo resolutivo e eficaz e, considerando os agravos à saúde, o Ministério da Saúde criou mecanismos de apoio à Implementação dos Sistemas Estadual de Referência Hospitalar para o Atendimento da Urgência e Emergência. Dessa forma, foram priorizadas as unidades de referência com grande poder de resolutividade, tanto em recursos tecnológicos como na área de recursos humanos, contando com profissionais especializados para o atendimento ininterrupto (24 horas). O conceito de emergência corresponde a um “processo com risco iminente de vida, diagnosticado e tratado nas primeiras horas após sua constatação”. Exige que o tratamento seja imediato diante da necessidade de manter funções vitais e evitar incapacidade ou complicações graves. Representa situações como choque, parada cardíaca e respiratória, hemorragia, traumatismo cranioencefálico. Enquanto que a urgência significa “um processo agudo clínico ou cirúrgico, sem risco de vida iminente”. Nesse caso há risco de evolução para complicações mais graves ou mesmo fatais, porém, não existe um risco iminente de vida. Representa situações como fraturas, feridas lácero-contusas sem grandes hemorragias, em oftalmologia, relaciona-se a oclusão de artéria central de retina, descolamento de retina regmatogênico (DRR) e glaucoma agudo. No Estado de Minas Gerais, o Hospital São Geraldo (HSG) do Hospital das Clínicas da Universidade Federal de Minas Gerais/ Empresa brasileira de serviços hospitalares (HC-UFMG/Ebserh) é a referência da urgência oftalmológica com uma média de atendimentos de 2.275 por mês, sendo o setor de Retina e Vítreo (SRV), o departamento do HSG que mais absorve os casos cirúrgicos da urgência. Portanto, há uma necessidade de definir os critérios de encaminhamento ao SRV. OBJETIVOS Padronizar a prioridade de encaminhamento do atendimento oftalmológico do Setor de Urgência para o SRV do anexo Hospital São Geraldo do HC-UFMG/ Ebserh através de um protocolo de condutas baseadas nas urgências oftalmológicas. CRITÉRIOS DE ADMISSÃO • Descolamento de retina regmatogênico (DRR) com mácula colada; • Descolamento de retina regmatogênico com até 1 mês de evolução; • Hemorragia vítrea em olho único ou em ambos os olhos com ecografia- B (Eco-B) prévia; • Rotura de retina após descolamento posterior do vítreo ( DVP) forma aguda; • Glaucoma neovascular secundário a diabetes mellitus (DM) e oclusão vascular retiniana com prognóstico visual ( visão melhor que 20/400 ou pacientes com olho único,independente da visão); • Oclusão de artéria central de retina;
+
+## Página 3
+
+• Corpo estranho intraocular (CEIO) de até 1 mês (com confirmação de CEIO em exames de imagem); • Oclusão de veia central de retina (OVCR) ou oclusão de ramo de veia central de retina (ORVCR) com até um mês de evolução; • Cristalino/lente intraocular luxados para o vítreo; • Hipertensão intraocular por óleo de silicone de paciente deste serviço; • Retinopatia diabética proliferativa após discutir o caso com o professor, preceptor do Serviço de Retina. FLUXOGRAMA
+
+## Página 4
+
+ATRIBUIÇÕES, COMPETÊNCIAS E RESPONSABILIDADES Professores UFMG / Chefes do Serviço
+
+Participar da discussão dos casos clínicos com médicos assistentes, fellows e residentes; Realizar cirurgias.
+
+Médico Assistente Ebserh ou UFMG
+
+Participar da discussão dos casos clínicos com a chefia, fellows e residentes; Realizar consultas, cirurgias, injeções intravítreas e fotocoagulações a laser delegados pela chefia; Prestar assistência ao técnico de enfermagem 2 durante realização dos exames contrastados, se necessário.
+
+Médico em treinamento (Fellowship) em Oftalmologia Residente em Oftalmologia Técnico de Enfermagem 1 Técnico de Enfermagem 2
+
+Secretária
+
+Funcionário da Limpeza
+
+Participar da discussão dos casos clínicos com a chefia, médicos assistentes e residentes; Realizar consultas, cirurgias, injeções intravítreas e fotocoagulações a laser delegados pela chefia. Participar da discussão dos casos clínicos com a chefia, médicos assistentes e fellows; Realizar consultas sob a supervisão de médicos acima. Dilatar a pupila dos pacientes; Auxiliar o técnico 2 em exames contrastados. Realizar exames de imagem (retinografia, angiografia fluoresceínica, angiografia com indocianina e tomografia de coerência óptica). Realizar a admissão, agendar o retorno às consultas e agendar exames complementares do Setor de Retina; Orientar sobre confecção do cartão do hospital e locais de realização de outros exames; Manter os impressos dos ambulatórios; Entrar em contato com pacientes quando houver solicitação pela divisão médica ou administração do hospital; Entrar em contato com o funcionário da limpeza quando houver solicitação pela divisão médica ou de enfermagem. Realizar a limpeza e higiene antes do horário de atendimento dos ambulatórios e durante eles, quando solicitados pela secretária.
+
+CONCEITOS Descolamento de Vítreo Posterior (DVP) O DVP é uma separação do córtex vítreo posterior da membrana limitante interna da retina. Ocorre, normalmente, entre as idades de 45 e 65 anos na população em geral, com início mais precoce no trauma e na miopia. É uma das causas da tração vitreorretiniana com distorção mecânica da mácula ou rasgadura da retina e, potencialmente, descolamento da retina. Descolamento de Retina Regmatogênico (DRR) O DR pode ser secundário a um trauma ou pode ocorrer espontaneamente quando o paciente apresenta defeitos de espessura total da retina ou quando há uma tração vitreorretiniana capaz de causar uma rasgadura. Esta solução de continuidade permite a entrada do vítreo liquefeito que desencadeia o DR. Os sintomas que sugerem DR são: • queixar-se inicialmente de aparecimento na visão de moscas volantes, que é a visão de pontos,
+
+## Página 5
+
+linhas, teias de aranha entre outras formas diversas e de cor escura. São causadas por opacidades vítreas como sangue ou agregados de fibras colágenas; • referir fotopsia que são “flashes” de luz ou clarões, de cor branca ou multicolorida, causadas por estímulo físico de tração vitreorretiniana. O DR deve ser tratado com urgência para evitar o descolamento da mácula, ponto mais nobre da visão, que confere um prognóstico reservado de recuperação visual quando descolado. Hemorragia Vítrea (HV) A HV é definida como a presença de sangue extravasado na cavidade vítrea. A etiologia varia entre: • trauma ocular contuso ou penetrante, principal causa entrepacientes com menos de 40 anos de idade; • DVP agudo por avulsão dos vasos retinianos superficiais e peripapilares. O risco de desenvolvimento de rupturas na retina pode chegar a 70% em pacientes com DVP aguda com HV; • Distúrbios hematológicos ou sistêmicos, como DM. A resolução da HV é um processo gradual, porém constante, que ocorre a uma taxa de 1% ao dia. O prognóstico depende da etiologia. A eliminação espontânea da HV é mais comum em doenças com pouca probabilidade de recorrência, como após uma DVP. A Eco-B desempenha um papel muito importante na HV, principalmente em casos onde o segmento posterior não é visível ao mapeamento de retina. O manejo da HV depende de vários fatores, como etiologia, duração, lateralidade e condições oculares associadas, por isso deve ser personalizado dependendo da apresentação do paciente. Glaucoma Neovascular (GNV) O GNV é a neovascularização do segmento anterior, seja por neovascularização da íris (NVI) ou neovascularização do ângulo (NVA), com pressão intraocular elevada com ou sem neuropatia óptica glaucomatosa. Entre as etiologias, as mais comuns são: • Oclusão de Veia central de Retina; • Retinopatia Diabetica Proliferativa (RDP); • Doenças sistêmicas que promovem áreas de isquemia na retina. O tratamento inclui tanto injeção de anti-VEGF quanto panfotocoagulação (PFC). Estudos sugerem que o efeito duradouro do PFC pode levar a melhores resultados do que o anti-VEGF sozinho para a prevenção a longo prazo da neovascularização do segmento anterior em pacientes com retinopatia diabética (RD) em risco de perda de acompanhamento ou rápida progressão da doença. Oclusão de Veia Central de Retina (OVCR) e de Ramo (ORVCR) A OVCR ocorre quando há obstrução parcial ou completa de uma veia retiniana. Quando essa obstrução ocorre na cabeça do nervo óptico ou, imediatamente posterior a ele, há uma OVCR, enquanto que quando ocorre em um ramo ou tributária da veia central da retina, denomina-se ORVCR. A oclusão venosa da retina é o segundo distúrbio vascular retiniano mais comum depois da retinopatia diabética e está frequentemente associada à perda de visão.
+
+## Página 6
+
+A etiologia associa-se à arteriosclerose, hipertensão arterial sistêmica e diabetes, uso de medicamentos que alteram a viscosidade sanguínea, doenças hematológicas e glaucoma. A perda de visão associada à oclusão venosa geralmente ocorre por isquemia ou edema macular, hemorragias retinianas, hemorragia vítrea e formação de membrana epirretiniana, além do desenvolvimento do GNV. Oclusão da Artéria Central de Retina (OACR) A OACR é uma obstrução embólica vascular, com incidência de aproximadamente 1 por 100.000 nos Estados Unidos. Os principais fatores de risco são tabagismo, hipertensão, níveis elevados de lipídios séricos, coagulopatia, diabetes e doenças cardíacas, incluindo fibrilação atrial e obstrução de carótida. A OACR pode estar associada a condições de risco de vida, por isso uma avaliação no pronto atendimento da clínica médica ou centro de referência de acidente vascular cerebral (AVC) é mandatório pelo risco de AVC isquêmico ser alto durante as primeiras 1 a 4 semanas. Os pacientes que apresentam OACR geralmente descrevem uma diminuição súbita e indolor na acuidade visual e no campo de visão de um olho que ocorre durante um período de segundos. Em geral, não existem tratamentos para reverter a perda de visão causada por OACR. O tratamento com fotocoagulação é recomendado para pacientes que desenvolvem neovascularização de íris ou retina. Retinopatia Diabética (RD) Proliferativacvcvccckjdkcjdkjckdjscjdlksjckdjcjdslcjkdjcdjckcdkk A RD é uma das principais causas de novos casos de cegueira legal entre americanos em idade ativa e representa uma das principais causas de cegueira nessa faixa etária em todo o mundo. É uma doença da microvasculatura, e a duração do diabetes é um importante fator de risco associado ao seu desenvolvimento. À medida que a RD progride, há um comprometimento da perfusão e isquemia retiniana, que evolui para o surgimento de neovasos, os quais podem promover HV, DR por tração vitreorretiniana ou GNV. O tratamento consiste em PFC, associada ou não com terapia anti-VEGF. INVESTIGAÇÃO Constituída pelo exame oftalmológico, exame de acuidade visual com melhor correção ou com pinhole, biomicroscopia de segmento anterior, tonometria de aplanação e mapeamento de retina. EXAMES COMPLEMENTARES • Tomografia Computadorizada de Órbita: solicitar para pacientes com trauma. Indicada também a critério médico com indicações individuais. • Eco-B: indicada em casos com opacidades de meios como hemorragia vítrea e catarata para avaliar trações vítrearretinianas ou descolamento de retina.
+
+## Página 7
+
+ATIVIDADES ESSENCIAIS Rastreamento: consulta oftalmológica geral com anamnese detalhada e exame oftalmológico completo incluindo mapeamento de retina em todos os pacientes com critérios a serem encaminhados ao SRV do HSG. Diagnóstico: vide acima no item “Conceitos”. Classificação: vide acima no item “Conceitos”. Prevenção: controle clínico, uso de equipamentos de proteção individual e exames oftalmológicos anual. Conduta: encaminhamento ao SRV. CRITÉRIOS DE SAÍDA DO PROTOCOLO Pacientes que, por qualquer motivo, deixarem de fazer o companhamento no serviço ou não preencherem os critérios supracitados. MONITORAMENTO Será realizado no Setor de Retina do HSG, a partir da verificação da conformidade do acompanhamento clínico/cirúrgico e do tratamento com este protocolo. CONFLITOS DE INTERESSE Os participantes declaram não haver conflito de interesse. REFERÊNCIAS American Academy of Ophthalmology.Retina and Vitreous. 2022-2023. Feder RS, Roy CR, Dunn SP. Retinal and Ophthalmic Artery Occlusions. Ophthalmology. 2020 (7): 260-280. Flaxe CJl, Adelman RA, Bailey ST, et als. Retinal Vein Occlusion. Ophthalmology. 2020 Feb; 127(2): 288-320. Flaxel JC, Adelman RA, Lim JI, et als. Posterior Vitreous Detachment, Retinal Breaks, and Lattice Degeneration. Ophthalmology. 2020; 127(1): 146-181. Qiu M, Shukla AG, Sun CQ. Improving Outcomes in Neovascular Glaucoma. Ophthalmol Glaucoma. 2022 Mar-Apr; 5(2): 125–127. Ryan’sRetina. Volume 2, Medical Retina. Elsevier. 7ed, 2023.
+
+## Página 8
+
+Shaikh N, Srisht Ri, Khanum A, Vivek Dave V, et als. Viterous Hemorrhage- Causes, diagnosis and management. Indian J Ophthalmol. 2023 Jan; 71(1): 28–38. Sharma T, Gopa L, Badrinath SS. Primary Vitrectomy for rhegmatogenous retinal detachment associated with Choroidal detachment. Ophthalmology. 1998; 1057(12): 2282-2285. Urgência e Emergência. Ministério da Saúde, 2001. Em: https://bvsms.saude.gov.br/bvs/publicacoes/urgencia_emergencia.pdf. SIGLAS CEIO DM DR DRR DVP Eco-B HV OVCR ORVCR PFC RD RDP SRV
+
+Corpo Estranho Intraocular Diabetes mellitus Descolamento de retina Descolamento de retina regmatogênico Descolamento posterior do vítreo Ecografia ocular modo B Hemorragia vítrea Oclusão da veia central da retina Oclusão de ramo de veia central da retina Panfotocoagulação Retinopatia diabética Retinopatia diabética proliferativa Setor de retina e vítreo
+
+HISTÓRICO DE REVISÃO
+
+VERSÃO 01
+
+DATA
+
+DESCRIÇÃO DA ALTERAÇÃO Elaboração do documento.
+
+Elaboração/Revisão
+
+Mirela Luna Santana, Maria da Conceição Frasson Corrêa da Silva médicas oftalmologistas
+
+Avaliação
+
+Séphora Fonseca Franco - médica - Clínica Médica
+
+Responsável Técnico
+
+Daniel Vitor Vasconcelos Santos - médico oftalmologista
+
+Aprovação
+
+Vandack Alencar Nobre Júnior - gerente de Atenção à Saúde e diretor técnico

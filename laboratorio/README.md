@@ -30,12 +30,16 @@ O chat também consulta a base de conhecimento da pasta [`conhecimento/`](conhec
 exames, cirurgias, especialidades, medicamentos com preço, tabela do SUS, indicadores, cargos e o que fazer em cada
 problema. Também calcula escala, fila e leitos, compara valores de exame e analisa o hospital pela visão de cada cargo.
 
+Para perguntar aos documentos, use palavras como diretriz, protocolo, norma, livro ou artigo: "o que a diretriz diz sobre
+sepse". A resposta traz trechos copiados, com fonte, ano, página e link. Os arquivos estão em [`biblioteca/`](biblioteca/README.md).
+
 ## Arquivos
 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | Tela pronta, com os dados embutidos (gerada, não edite) |
 | `tela.html`, `saber.js`, `decisao.js` | Código da tela e da base de conhecimento |
+| `biblioteca/`, `biblioteca.js` | 1.875 documentos em texto completo e a busca com citação |
 | `conhecimento/` | Base de conhecimento, tabelas oficiais e arquivo para IA |
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
 | `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |
@@ -57,6 +61,10 @@ python laboratorio/testar_conexoes.py
 
 ```bash
 python -m pytest -q laboratorio
+```
+
+```bash
+node laboratorio/teste_biblioteca.js
 ```
 
 A tela é testada com `node laboratorio/teste_tela.js` e `node laboratorio/teste_conhecimento.js` (precisam do Playwright).

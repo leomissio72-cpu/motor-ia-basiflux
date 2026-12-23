@@ -116,7 +116,17 @@ def para_tela(base, cid, sig, med):
         v = sorted(float(m["preco_fabrica"]) for m in [m for m in ms if m["vendido_2025"] == "S"] or ms)
         precos[k] = [len(v), v[0], v[len(v) // 2], v[-1]] if v else None
     nomes = {c["codigo"]: c["descricao"] for c in cid}
-    return {**base, "precos": precos, "cids": {c: nomes[c] for c in sorted(cita("doencas", "cid"))},
+    docs, total, arq = {}, 0, AQUI.parent / "biblioteca" / "catalogo.json"
+    if arq.exists():
+        todos = json.loads(arq.read_text(encoding="utf-8"))["docs"]
+        total = len(todos)
+        oficiais = [d for d in todos if not d[0].startswith(("livros/", "artigos/")) or re.match(r"diretriz|posicionamento", d[1], re.I)]
+        for x in base["doencas"]:
+            ks = [f" {limpo(k)} " for k in [x["nome"], *x["sinonimos"].split("|")] if len(k) > 2]
+            ach = [d for d in oficiais if any(k in f" {limpo(d[1])} " for k in ks)]
+            if ach:
+                docs[x["nome"]] = [d[:6] for d in sorted(ach, key=lambda d: (not d[0].startswith("protocolos"), "crian" in d[1].lower(), -int(d[3] or 0)))[:4]]
+    return {**base, "docs": docs, "biblioteca": total, "precos": precos, "cids": {c: nomes[c] for c in sorted(cita("doencas", "cid"))},
             "sus": {c: [sig[c]["nome"], float(sig[c]["valor_ambulatorial"]), float(sig[c]["valor_internacao"])]
                     for c in sorted(cita("doencas", "sigtap") | cita("exames", "busca_sigtap") | cita("cirurgias", "sigtap") | cita("imagens", "sigtap"))},
             "fontes": json.loads((AQUI / "fontes.json").read_text(encoding="utf-8"))}
