@@ -11,9 +11,28 @@ CSV separado por `;`. Vários valores na mesma célula usam `|`. O site relê es
 |---|---|
 | `doencas.csv` | 85 doenças e situações: sinais, exames, tratamento, medicamentos, equipe, gestão, onde conferir |
 | `exames.csv` | 70 exames e escalas: para que serve, referência no adulto, como ler |
-| `indicadores.csv` | 47 indicadores: fórmula, referência com fonte, leitura, ação |
-| `solucoes.csv` | 20 problemas de gestão: causas, o que analisar, o que fazer, prazo, medida |
+| `indicadores.csv` | 79 indicadores: fórmula, referência com fonte, leitura, ação |
+| `solucoes.csv` | 53 problemas de escala, pessoas, finanças, TI, recepção e qualidade: causas, o que analisar, o que fazer, prazo, medida |
 | `equipe.csv` | 21 funções da equipe multidisciplinar |
+| `cargos.csv` | 23 cargos: formação, vivência, rotina, perguntas, decisões, erros comuns |
+| `especialidades.csv` | 55 especialidades médicas: o que cuida, exames, quando chamar |
+| `cirurgias.csv` | 56 cirurgias e procedimentos: indicação, preparo, riscos, valor no SUS |
+| `imagens.csv` | 27 roteiros de leitura de exame de imagem e de ECG |
+| `faixas.csv` | 24 faixas de adulto usadas para comparar valores de exame |
+
+Os números da Anahp, a RDC 7/2010, a Emenda 141/2026 e a Resolução CFM 2.454/2026 foram conferidos só por busca,
+sem abrir o documento original. Confirme antes de usar em decisão ou contrato.
+
+## Contas do chat (`decisao.js`)
+
+- **Enfermagem:** pacientes × horas de cuidado (4, 6, 10, 10, 18) × 7 × 1,15 ÷ jornada.
+- **Posto de 24 horas:** pessoas × 168 × 1,15 ÷ jornada.
+- **Atendentes:** fila Erlang C pela hora de pico.
+- **Leitos:** média de pacientes por dia ÷ 0,85.
+- **Rim:** CKD-EPI 2021. **Gasometria:** fórmula de Winter e regras usuais de compensação.
+
+O chat **não analisa arquivo de imagem**: mostra o roteiro de leitura. Isso pede IA com servidor, software regularizado
+na Anvisa e laudo médico.
 
 Não há doses: elas dependem do paciente e do protocolo do hospital.
 

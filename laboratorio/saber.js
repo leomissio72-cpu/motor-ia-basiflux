@@ -1,7 +1,7 @@
 /* conhecimento: textos de conhecimento/*.csv e tabelas oficiais. Também responde por regras, sem IA. */
-const SABER = JSON.parse(document.getElementById('saber').textContent), TIPOS = ['doencas', 'exames', 'indicadores', 'solucoes', 'equipe'];
+const SABER = JSON.parse(document.getElementById('saber').textContent), TIPOS = ['doencas', 'exames', 'indicadores', 'solucoes', 'equipe', 'cargos', 'especialidades', 'cirurgias', 'imagens', 'faixas'];
 const r2 = v => 'R$ ' + nf(v, 2), tem = (q, k) => (' ' + q + ' ').includes(' ' + k + ' '), lista = s => (s || '').split('|').filter(Boolean);
-const titulo = (t, x) => x[{solucoes: 'problema', equipe: 'funcao'}[t] || 'nome'];
+const titulo = (t, x) => x[{solucoes: 'problema', equipe: 'funcao', cargos: 'cargo', faixas: 'exame'}[t] || 'nome'];
 let CHAVES, VOC;
 /* tira o plural simples, para "partos normais" casar com "parto normal" */
 const sing = s => s.split(' ').map(p => p.length > 4 ? p.replace(/(ais|s)$/, m => m === 'ais' ? 'al' : '') : p).join(' ');
@@ -56,7 +56,7 @@ function procurar(t, q) {
 const ESPERA_MAX = {Vermelho: 0, Laranja: 10, Amarelo: 60, Verde: 120, Azul: 240}, indic = id => IND.find(i => i.id === id), saida = n => SABER.solucoes.find(s => s.problema === n);
 function analisar(f, un) {
   const a = [], onde = un ? ` em ${un.n}` : '', us = un ? [un] : unidades(), ams = [...new Set(dias.map(d => Math.floor(d / 100)))].filter(m => m >= f.ini && m <= f.fim);
-  const poe = (peso, t, dado, ref, sol) => a.push({peso, t, dado, ref, fazer: saida(sol).o_que_fazer, equipe: saida(sol).equipe});
+  const poe = (peso, t, dado, ref, sol) => a.push({peso, t, dado, ref, sol, fazer: saida(sol).o_que_fazer, equipe: saida(sol).equipe});
   for (const u of us) {
     const v = indic('ocupacao').f({...f, unidade: u.id}).v; if (v == null) continue;
     if (v > .85) poe(v > .95 ? 95 : 80 + (v - .85) * 100, `Ocupação alta em ${u.n}`, `Ocupação de ${pct(v)}.`, 'Referência da ANS: 75% a 85%', 'Superlotação do hospital');
@@ -116,19 +116,24 @@ function fichaSolucao(x, q, ind) {
 const fichaEquipe = x => ({texto: x.funcao, partes: [['O que faz', x.o_que_faz], ['Quando acionar', x.quando_acionar], ['Indicadores', x.indicadores + '.'], ['Dimensionamento', x.dimensionamento]], nota: 'Confira a norma vigente antes de usar o dimensionamento.'});
 
 const QUER = /\b(o que e|o que sao|o que significa|o que faz\w*|para que serve|como (tratar|funciona|ler|interpretar|reduzir|diminuir|melhorar|evitar|prevenir|resolver|baixar)|trat\w+|sintomas?|sinais|exames?|equipe|causas?|protocolo|referencia|meta|metas|ideal|normal|interpret\w+|reduz\w+|diminu\w+|melhor(ar|ia)|evitar|prevenir|conduta|expli\w+|fale sobre|tudo sobre|solucao|solucoes|resolver|hospital (lotado|cheio)|quem (cuida|atende))\b/;
-const ANALISE = /\b(anali\w+|o que (devo |devemos |posso )?fazer|plano de acao|sugest\w+|sugira|sugere|recomend\w+|prioridades?|pontos? de atencao|onde (atuar|melhorar)|problemas)\b/;
+const ANALISE = /\b((?!analista)anali\w+|o que (devo |devemos |posso )?fazer|plano de acao|sugest\w+|sugira|sugere|recomend\w+|prioridades?|pontos? de atencao|onde (atuar|melhorar)|problemas|melhorar (o |a |os |as )?(desempenho|indicadores|resultados?|hospital|gestao)|desempenho)\b/;
 /* devolve null quando a pergunta é sobre os números do hospital */
 function saber(pergunta) {
   const q0 = limpo(pergunta), q = apelidar(ajustar(q0)), ind = IND.find(i => i.re.test(q)), quer = QUER.test(q);
   if (/\b(doses?|posologia|quantos (mg|ml|comprimidos)|quantas gotas)\b/.test(q)) return {texto: 'Não informo dose. Consulte a bula, o protocolo do hospital ou a farmácia clínica.', sugestoes: remedioDe(q).slice(0, 1).map(k => `Preço de ${k.toLowerCase()}`)};
-  if (!ind && /\b(o que voce sabe|base de conhecimento|quais|lista|liste|todas|todos)\b/.test(q) && /\b(doencas|exames|indicadores|profissionais|conhecimento|sabe)\b/.test(q) && !casar(q, 'doencas').length) {
-    const t = /doencas/.test(q) ? 'doencas' : /exames/.test(q) ? 'exames' : /indicadores/.test(q) ? 'indicadores' : /profissionais/.test(q) ? 'equipe' : null, F = SABER.fontes, n = k => nf(F[k].registros);
-    if (t) return {texto: `Conheço ${SABER[t].length} ${{doencas: 'doenças e situações clínicas', exames: 'exames e escalas', indicadores: 'indicadores', equipe: 'funções da equipe'}[t]}.`, tab: [['Nome', {doencas: 'Área', exames: 'Tipo', indicadores: 'Área', equipe: 'O que faz'}[t]], SABER[t].map(x => [titulo(t, x), x.area || x.tipo || x.o_que_faz])]};
-    return {texto: `A base tem ${SABER.doencas.length} doenças, ${SABER.exames.length} exames e escalas, ${SABER.indicadores.length} indicadores, ${SABER.solucoes.length} problemas com solução e ${SABER.equipe.length} funções da equipe.`,
-      tab: [['Tabela oficial', 'Registros', 'Versão'], [['CID-10', n('cid10'), F.cid10.versao], ['Procedimentos do SUS (SIGTAP)', n('sigtap'), F.sigtap.versao], ['Procedimentos de convênio (TUSS), só nomes', n('tuss'), F.tuss.versao], ['Preços de medicamentos (CMED)', n('medicamentos'), dataBr(F.medicamentos.versao)]]], sugestoes: ['Quais doenças você conhece?', 'Quais exames você conhece?', 'Quais indicadores você conhece?']};
+  const LISTAS = [['doencas', /\bdoencas\b/, 'doenças e situações clínicas', 'area'], ['imagens', /\b(imagem|imagens)\b/, 'roteiros de leitura de imagem', 'serve_para'], ['exames', /\bexames\b/, 'exames e escalas', 'tipo'], ['indicadores', /\bindicadores\b/, 'indicadores', 'area'], ['solucoes', /\b(problemas|solucoes)\b/, 'problemas com solução', 'causas'], ['cargos', /\bcargos\b/, 'cargos', 'missao'], ['especialidades', /\bespecialidades\b/, 'especialidades médicas', 'cuida'], ['cirurgias', /\bcirurgias\b/, 'cirurgias e procedimentos', 'especialidade'], ['equipe', /\b(profissionais|equipe)\b/, 'funções da equipe', 'o_que_faz']];
+  if (/\b(o que voce sabe|base de conhecimento)\b/.test(q) || (/\b(quais|lista|liste|todas|todos)\b/.test(q) && /\bvoce (conhece|sabe|tem)\b/.test(q)) || (!ind && /\b(liste|lista de|todas as|todos os)\b/.test(q) && LISTAS.some(l => l[1].test(q)))) {
+    const l = /o que voce sabe/.test(q) ? null : LISTAS.find(x => x[1].test(q)), F = SABER.fontes, n = k => nf(F[k].registros);
+    if (l) return {texto: `Conheço ${SABER[l[0]].length} ${l[2]}.`, tab: [['Nome', {area: 'Área', tipo: 'Tipo', causas: 'Causas comuns', missao: 'Missão', cuida: 'Cuida de', especialidade: 'Especialidade', serve_para: 'Serve para', o_que_faz: 'O que faz'}[l[3]]], SABER[l[0]].map(x => [titulo(l[0], x), x[l[3]]])]};
+    return {texto: `A base tem ${LISTAS.map(x => `${SABER[x[0]].length} ${x[2]}`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.`,
+      det: 'Também calculo escala, fila e leitos, comparo valores de exame com a faixa do adulto e analiso o hospital pela visão de cada cargo.',
+      tab: [['Tabela oficial', 'Registros', 'Versão'], [['CID-10', n('cid10'), F.cid10.versao], ['Procedimentos do SUS (SIGTAP)', n('sigtap'), F.sigtap.versao], ['Procedimentos de convênio (TUSS), só nomes', n('tuss'), F.tuss.versao], ['Preços de medicamentos (CMED)', n('medicamentos'), dataBr(F.medicamentos.versao)]]], sugestoes: ['Quais problemas você conhece?', 'Quais cargos você conhece?', 'Quais especialidades você conhece?', 'Quais cirurgias você conhece?']};
   }
-  const doe = casar(q, 'doencas'), sol = casar(q, 'solucoes'), exa = casar(q, 'exames'), inb = casar(q, 'indicadores'), eqp = casar(q, 'equipe'), rem = remedioDe(q);
+  /* entre listas também vence a expressão mais longa: "cirurgia de catarata" vence "catarata" */
+  const tudo = Object.fromEntries(TIPOS.filter(t => t !== 'faixas').map(t => [t, casar(q, t)])), ks = Object.values(tudo).flat().map(c => c.k), fora = c => ks.some(k => k !== c.k && tem(k, c.k));
+  const [doe, sol, exa, inb, eqp, car, esp, cir] = ['doencas', 'solucoes', 'exames', 'indicadores', 'equipe', 'cargos', 'especialidades', 'cirurgias'].map(t => tudo[t].filter(c => !fora(c))), rem = remedioDe(q);
   const preco = /\b(precos?|quanto custa\w*|custa|cmed|pmc|genericos?|barat\w+)\b/.test(q), sus = /\b(sigtap|tabela sus|tabela do sus|sus paga)\b/.test(q) || (preco && /\bsus\b/.test(q));
+  const dec = decidir(pergunta, q, ind, preco, sus); if (dec) return dec;
   /* códigos e tabelas oficiais */
   const cod = pergunta.toUpperCase().match(/\b[A-Z]\d{2}(\.?\d)?\b/), falaCid = /\bcid( ?10)?\b/.test(q);
   if (cod && (falaCid || q.split(' ').length <= 3) && !/B12|T4|D3/.test(cod[0])) {
@@ -145,13 +150,14 @@ function saber(pergunta) {
     if (!OFICIAL.tuss) return {baixar: 'tuss'};
     const ls = procurar('tuss', q); return ls.length ? {texto: `Encontrei ${nf(ls.length)} ${ls.length === 1 ? 'procedimento' : 'procedimentos'} na TUSS.`, tab: [['Código', 'Procedimento'], ls.slice(0, 25).map(l => [l.codigo, l.nome])], det: ls.length > 25 ? 'Mostrando 25. Use mais palavras para afinar.' : '', nota: `Fonte: ANS, TUSS ${SABER.fontes.tuss.versao}. A TUSS não traz preço: o valor é do contrato com cada operadora.`} : {texto: 'Não encontrei esse nome na TUSS.'};
   }
+  if (cir.length && (sus || preco) && !/\b(sigtap|tabela (do )?sus)\b/.test(q)) return {texto: `Quanto o SUS paga: ${cir[0].x.nome.toLowerCase()}`, tab: tabSus(lista(cir[0].x.sigtap)), nota: `${notaSus()} O preço particular ou de convênio depende do contrato e do material.`, sugestoes: [`Tudo sobre ${cir[0].x.nome.toLowerCase()}`]};
   if (sus) {
     const nomeado = /\b(sigtap|tabela (do )?sus)\b/.test(q); if (nomeado && !OFICIAL.sigtap) return {baixar: 'sigtap'};
     if (doe.length && lista(doe[0].x.sigtap).length && !(nomeado && procurar('sigtap', q).length)) return {texto: `Quanto o SUS paga: ${doe[0].x.nome.toLowerCase()}`, tab: tabSus(lista(doe[0].x.sigtap)), nota: notaSus()};
     if (!OFICIAL.sigtap) return {baixar: 'sigtap'};
     const ls = procurar('sigtap', q); return ls.length ? {texto: `Encontrei ${nf(ls.length)} ${ls.length === 1 ? 'procedimento' : 'procedimentos'} na tabela do SUS.`, tab: [['Código', 'Procedimento', 'Ambulatorial', 'Internação'], ls.slice(0, 25).map(l => [l.codigo, l.nome, r2(+l.valor_ambulatorial), r2(+l.valor_internacao)])], det: ls.length > 25 ? 'Mostrando 25. Use mais palavras para afinar.' : '', nota: notaSus()} : {texto: 'Não encontrei esse procedimento na tabela do SUS.'};
   }
-  if (preco && !doe.length && exa.length) return fichaExame(exa[0].x);
+  if (preco && !doe.length && exa.length && !/\d ?(%|mg|ml|g)(?!\w)/.test(q)) return fichaExame(exa[0].x);
   const custoRem = rem.length && ind && ['custo', 'custo_pd'].includes(ind.id);
   if ((preco && !doe.length && !(ind && !rem.length && ind.id !== 'custo')) || custoRem) {
     if (!OFICIAL.medicamentos) return rem.length && !location.protocol.startsWith('http') ? {texto: `Teto de preço de ${rem.join(', ').toLowerCase()}`, tab: [CAB_PRECO, rem.map(faixa)], nota: notaCmed()} : {baixar: 'medicamentos'};
@@ -167,6 +173,7 @@ function saber(pergunta) {
     if (sol.length) return fichaSolucao(sol[0].x, q, ind);
     if (doe.length) return fichaDoenca(doe[0].x, q);
     if (inb.length) return fichaIndicador(inb[0].x, q, ind);
+    if (cir.length) return fichaCirurgia(cir[0].x);
     if (ind && ind.id === 'custo') return fichaSolucao(saida('Custo alto por paciente-dia'), q, ind);
     if (ind) { const s = SABER.indicadores.find(x => limpo(ind.n).split(' ').every(p => limpo(x.nome).includes(p))); if (s) return fichaIndicador(s, q, ind); }
     return respAnalise(q);
@@ -178,12 +185,16 @@ function saber(pergunta) {
   if (/\bcomo\b.*\bcalcul/.test(q) && ind) return null;
   if (sol.length && (quer || !ind)) return fichaSolucao(sol[0].x, q, ind);
   if (inb.length && (quer || !ind)) return fichaIndicador(inb[0].x, q, ind);
+  if (cir.length && !conta_) return fichaCirurgia(cir[0].x);
   if (exa.length && !ind) return fichaExame(exa[0].x);
-  if (eqp.length && !ind && (quer || !conta_)) return fichaEquipe(eqp[0].x);
+  if (tudo.imagens.length && !ind) return fichaImagem(tudo.imagens[0].x);
+  if (!ind && (quer || !conta_)) { const [m, f] = [[esp, fichaEspecialidade], [car, fichaCargo], [eqp, fichaEquipe]].filter(x => x[0].length).sort((x, y) => y[0][0].k.length - x[0][0].k.length)[0] || []; if (m) return f(m[0].x); }
   if (rem.length && !ind) {
     const em = SABER.doencas.filter(d => lista(d.medicamentos).includes(rem[0]));
     return {texto: rem[0][0] + rem[0].slice(1).toLowerCase(), partes: [['Citado em', em.map(d => d.nome).join(', ') + '.']], extras: [['Teto de preço', CAB_PRECO, rem.map(faixa)]], nota: notaCmed() + ' ' + CLINICO, sugestoes: [`Preço de ${rem[0].toLowerCase()}`]};
   }
+  const fx = !ind && casar(q, 'faixas')[0];
+  if (fx) return {texto: fx.x.exame, partes: [['Referência no adulto', julgar({x: fx.x, v: +fx.x.min}).ref + '.'], ...(fx.x.se_baixo ? [['Se baixo', fx.x.se_baixo]] : []), ...(fx.x.se_alto ? [['Se alto', fx.x.se_alto]] : [])], nota: `Escreva o valor, por exemplo "${fx.x.exame.toLowerCase()} ${fx.x.max.replace('.', ',')}", que eu comparo. ${CLINICO}`};
   return null;
 }
 /* os textos também são relidos do GitHub ao abrir; arquivo com erro não derruba a cópia boa */

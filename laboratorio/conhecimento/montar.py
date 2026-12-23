@@ -16,7 +16,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).parent
 OFICIAL = AQUI / "oficial"
-CURADOS = ("doencas", "exames", "indicadores", "solucoes", "equipe")
+CURADOS = ("doencas", "exames", "indicadores", "solucoes", "equipe", "cargos", "especialidades", "cirurgias", "imagens", "faixas")
 
 
 def limpo(s):
@@ -91,6 +91,10 @@ def conferir(base, cid, sig, med):
         erros += [f'{d["nome"]}: medicamento {m}' for m in d["medicamentos"].split("|") if m and not any(f" {limpo(m)} " in f" {s} " for s in subst)]
     for e in base["exames"]:
         erros += [f'{e["nome"]}: SIGTAP {c}' for c in e["busca_sigtap"].split("|") if c and c not in sig]
+    for t in ("cirurgias", "imagens"):
+        erros += [f'{x["nome"]}: SIGTAP {c}' for x in base.get(t, []) for c in x["sigtap"].split("|") if c and c not in sig]
+    problemas = {x["problema"] for x in base["solucoes"]}
+    erros += [f'{x["cargo"]}: problema {p}' for x in base.get("cargos", []) for p in x["problemas"].split("|") if p not in problemas]
     for t, linhas in base.items():
         nomes = [x[next(iter(x))] for x in linhas]
         erros += [f"{t}: nome repetido {n}" for n in set(nomes) if nomes.count(n) > 1]
@@ -114,7 +118,7 @@ def para_tela(base, cid, sig, med):
     nomes = {c["codigo"]: c["descricao"] for c in cid}
     return {**base, "precos": precos, "cids": {c: nomes[c] for c in sorted(cita("doencas", "cid"))},
             "sus": {c: [sig[c]["nome"], float(sig[c]["valor_ambulatorial"]), float(sig[c]["valor_internacao"])]
-                    for c in sorted(cita("doencas", "sigtap") | cita("exames", "busca_sigtap"))},
+                    for c in sorted(cita("doencas", "sigtap") | cita("exames", "busca_sigtap") | cita("cirurgias", "sigtap") | cita("imagens", "sigtap"))},
             "fontes": json.loads((AQUI / "fontes.json").read_text(encoding="utf-8"))}
 
 
@@ -125,7 +129,7 @@ def documentos(base, cid, sig):
         for x in linhas:
             titulo, partes = x[next(iter(x))], []
             for k, v in list(x.items())[1:]:
-                if not v:
+                if not v or k in ("dados", "problemas"):
                     continue
                 if k == "cid":
                     v = "; ".join(f"{c} {nomes[c]}" for c in v.split("|"))
@@ -134,7 +138,7 @@ def documentos(base, cid, sig):
                         f'{c} {sig[c]["nome"]}: ambulatorial R$ {sig[c]["valor_ambulatorial"]}, internação R$ {sig[c]["valor_internacao"]}' for c in v.split("|"))
                 partes.append(f'{k.replace("_", " ")}: {v.replace("|", ", ")}')
             yield {"id": f"{t}/{limpo(titulo).replace(' ', '-')}", "tipo": t, "titulo": titulo, "texto": "\n".join(partes),
-                   "fonte": x.get("conferir") or x.get("fonte_referencia") or "conhecimento geral de gestão e saúde",
+                   "fonte": x.get("conferir") or x.get("fonte_referencia") or x.get("fonte_critico") or "conhecimento geral de gestão e saúde",
                    "situacao": "rascunho, falta revisão de profissional habilitado"}
 
 

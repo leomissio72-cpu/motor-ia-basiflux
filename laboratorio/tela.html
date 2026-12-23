@@ -607,7 +607,7 @@ const DIMS = {doenca: /\b(doencas?|cid|diagnosticos?)\b/, unidade: /\b(unidades?
   risco: /\b(riscos?|classificacao|cor|cores)\b/, item: /\b(itens|item|materia(l|is)|medicamentos?|remedios?|produtos?|insumos?)\b/};
 const DNOME = {unidade: 'unidade', mes: 'mês', convenio: 'convênio', risco: 'risco', item: 'item', doenca: 'doença'};
 const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
+const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|pessoal|folha|salarios?|energia|agua|aluguel|hora|turno|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
 const VOCAB = ('ocupacao permanencia mortalidade reinternacao reinternacoes internacao internacoes custo custos paciente pacientes media medio medica medico medicos unidade unidades convenio convenios ' +
   'saidas altas obitos cirurgias cirurgia cirurgica canceladas espera atendimento atendimentos socorro pronto estoque ruptura falta faltou consumo consumiu perdas cobertura risco itens material medicamento ' +
   'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda leitos quantos quantas ' + MESES.join(' ')).split(' ');
@@ -649,7 +649,7 @@ function periodo_(q) {
   return ano || /\b(ano|periodo todo|todo o periodo|todos os meses|geral)\b/.test(q) ? {...todo} : null;
 }
 let ctx = null;
-const EXEMPLOS = ['Analise o hospital e diga o que fazer', 'Tudo sobre sepse', 'Preço da ceftriaxona 1 g', 'Como reduzir a reinternação?', 'Qual unidade tem o maior custo por paciente-dia?', 'Quais doenças mais internam?', 'Quanto o SUS paga por apendicite?', 'O que você sabe?'];
+const EXEMPLOS = ['Analise o hospital como diretor financeiro', 'Dimensione a equipe de enfermagem', 'E se a permanência cair 1 dia?', 'Quantos atendentes para 30 pacientes por hora, 6 minutos cada?', 'Potássio 6,8 e creatinina 3,2, homem, 60 anos', 'Como ler radiografia de tórax', 'Tudo sobre sepse', 'O que você sabe?'];
 const eBom = f => f.ini === f.fim ? `em ${mesNome(f.ini)}` : `de ${mesNome(f.ini)} a ${mesNome(f.fim)}`;
 function responder(pergunta) {
   const q = corrigir(limpo(pergunta)), diz = (texto, mais) => ({texto, ...mais});

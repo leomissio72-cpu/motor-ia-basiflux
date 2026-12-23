@@ -27,14 +27,15 @@ Funciona por regras, **sem inteligência artificial**: quando não entende, diz 
 As perguntas ficam guardadas só no navegador de quem usa.
 
 O chat também consulta a base de conhecimento da pasta [`conhecimento/`](conhecimento/README.md): doenças,
-exames, medicamentos com preço, tabela do SUS, indicadores, equipe e o que fazer em cada problema.
+exames, cirurgias, especialidades, medicamentos com preço, tabela do SUS, indicadores, cargos e o que fazer em cada
+problema. Também calcula escala, fila e leitos, compara valores de exame e analisa o hospital pela visão de cada cargo.
 
 ## Arquivos
 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | Tela pronta, com os dados embutidos (gerada, não edite) |
-| `tela.html`, `saber.js` | Código da tela e da base de conhecimento |
+| `tela.html`, `saber.js`, `decisao.js` | Código da tela e da base de conhecimento |
 | `conhecimento/` | Base de conhecimento, tabelas oficiais e arquivo para IA |
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |
 | `dados/*.csv`, `schema.sql` | As mesmas tabelas em CSV e o SQL com PK, FK e CHECK |

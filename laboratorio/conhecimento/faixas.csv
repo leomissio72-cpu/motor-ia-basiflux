@@ -1,0 +1,25 @@
+exame;sinonimos;unidade;min;max;min_mulher;max_mulher;critico_min;critico_max;se_baixo;se_alto;fonte_critico
+Potássio;potassio|k serico;mEq/l;3.5;5.0;;;2.8;6.1;Perda por diurético, vômito ou diarreia, magnésio baixo. Risco de arritmia.;Doença renal, remédios, acidose ou amostra hemolisada. Risco de arritmia.;HC-UFTM
+Sódio;sodio|natremia;mEq/l;135;145;;;120;160;Excesso de água, diurético, SIADH, insuficiência cardíaca. Corrigir rápido demais lesa o cérebro.;Falta de água ou perda de líquido.;HU da UFPB
+Glicemia;glicemia|glicose|dextro|hgt;mg/dl;70;99;;;49;476;Insulina ou remédio, jejum, sepse, doença do fígado. É urgência.;Diabetes, estresse, corticoide. Investigar cetoacidose se muito alta. A faixa vale para jejum.;HC-UFTM
+Hemoglobina;hemoglobina|hb;g/dl;13;17;12;16;6.6;19.9;Sangramento, falta de ferro, doença crônica ou renal, hemólise.;Desidratação, tabagismo, doença pulmonar, doença da medula.;INTS
+Plaquetas;plaquetas|plaqueta;/mm³;150000;450000;;;20000;700000;Dengue, sepse, remédio, doença do fígado ou da medula. Confirmar em lâmina.;Inflamação, falta de ferro, doença da medula.;SES-DF
+Leucócitos;leucocitos|leuco|globulos brancos;/mm³;4000;11000;;;;;Vírus, quimioterapia, sepse grave. Com febre e neutrófilo baixo é urgência.;Infecção, inflamação, corticoide, doença do sangue.;
+Creatinina;creatinina;mg/dl;0.6;1.3;0.5;1.1;;;Pouca massa muscular ou gestação.;Rim com função reduzida. Comparar com valor anterior e calcular a filtração.;
+Ureia;ureia;mg/dl;15;45;;;;;Pouca proteína ou doença do fígado.;Rim, desidratação, sangramento digestivo.;
+Cálcio total;calcio|calcio total;mg/dl;8.5;10.5;;;;;Albumina baixa, cirurgia da tireoide, falta de vitamina D. Ver cálcio iônico.;Paratireoide ou câncer. Pode dar confusão e arritmia.;
+Magnésio;magnesio;mg/dl;1.6;2.6;;;;;Diarreia, álcool, diurético. Dificulta corrigir o potássio.;Doença renal ou reposição em excesso.;
+Lactato;lactato|acido latico;mmol/l;0;2.0;;;;;;Falta de oxigênio nos tecidos, sepse, choque. Repetir para ver a queda.;
+INR;inr;;0.8;1.2;;;;;Sem significado isolado.;Varfarina, doença do fígado, falta de vitamina K. Com varfarina o alvo usual é de 2 a 3.;
+Albumina;albumina;g/dl;3.5;5.0;;;;;Inflamação, desnutrição, perda no rim, doença do fígado.;Em geral desidratação.;
+Bilirrubina total;bilirrubina|bilirrubina total;mg/dl;0;1.2;;;;;;Hemólise, doença do fígado ou obstrução. Ver a fração direta.;
+TGP (ALT);tgp|alt;U/l;0;40;;;;;;Hepatite viral, remédio, gordura no fígado, isquemia.;
+TGO (AST);tgo|ast;U/l;0;40;;;;;;Fígado, músculo ou coração. Comparar com a TGP.;
+Proteína C reativa;pcr|proteina c reativa;mg/l;0;5;;;;;;Infecção ou inflamação. Não diz o local. Vale a tendência.;
+TSH;tsh;mUI/l;0.4;4.5;;;;;Tireoide acelerada ou dose alta de hormônio. Ver T4 livre.;Tireoide lenta. Ver T4 livre e repetir.;
+Hemoglobina glicada;hemoglobina glicada|glicada|hba1c;%;4.0;5.6;;;;;Anemia ou sangramento pode baixar o valor.;De 5,7% a 6,4% é pré-diabetes. A partir de 6,5% sugere diabetes, a confirmar.;
+Ferritina;ferritina;ng/ml;30;300;30;200;;;Falta de ferro.;Inflamação, doença do fígado, excesso de ferro.;
+Saturação de oxigênio;saturacao|saturacao de oxigenio|spo2|oximetria;%;95;100;;;;;Problema de pulmão, de circulação ou do sensor. Na DPOC com gás carbônico alto, o alvo usual é de 88% a 92%.;;
+Temperatura;temperatura|febre de;°C;35.5;37.7;;;;;Frio, choque, sepse no idoso.;Infecção, inflamação, remédio.;
+Frequência cardíaca;frequencia cardiaca|fc|pulso|batimentos;bpm;60;100;;;;;Atleta, remédio, bloqueio do coração.;Dor, febre, sangramento, sepse, arritmia.;
+Frequência respiratória;frequencia respiratoria|fr;irpm;12;20;;;;;Sedação, opioide, lesão neurológica. É urgência.;Sinal precoce de piora: sepse, pulmão, acidose, dor.;
