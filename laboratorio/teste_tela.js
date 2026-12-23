@@ -114,7 +114,7 @@ print(json.dumps(dict(
   }
   await p.reload(); await p.click('#a-chat'); assert.equal(await p.locator('.perg').count(), 30);
   await p.click('#b-limpar'); assert.equal(await p.locator('.perg').count(), 0);
-  for (const q of ['Qual foi a ocupação da UTI Adulto em março?', 'Qual unidade tem o maior custo por paciente-dia?']) { await p.fill('#pergunta', q); await p.click('#f-chat button'); }
+  for (const q of ['Qual foi a ocupação da UTI Adulto em março?', 'Qual unidade tem o maior custo por paciente-dia?']) { await p.fill('#pergunta', q); await p.click('#f-chat button[type=submit]'); }
   await p.waitForTimeout(500); await foto('chat');
   console.log('OK chat:', casos.length, 'perguntas');
 

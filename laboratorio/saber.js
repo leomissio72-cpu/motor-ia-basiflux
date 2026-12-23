@@ -111,7 +111,8 @@ function fichaIndicador(x, q, ind) {
   return {texto: x.nome, partes: [['Fórmula', x.formula + '.'], ['Referência', x.referencia + (x.fonte_referencia ? `. ${x.fonte_referencia}` : '') + '.'], ['Como ler', x.como_ler], ['O que fazer', x.o_que_fazer], ...(ind ? [agora(q, ind.id)] : [])], nota: 'Conhecimento geral de gestão. Valide a ficha e a meta com o hospital.'};
 }
 function fichaSolucao(x, q, ind) {
-  return {texto: x.problema, partes: [['Causas comuns', x.causas], ['O que analisar', x.o_que_analisar], ['O que fazer', x.o_que_fazer], ['Prazo', x.prazo + '.'], ['Como medir', x.medir + '.'], ['Quem participa', x.equipe + '.'], ...(ind ? [agora(q, ind.id)] : [])], nota: 'Conhecimento geral de gestão. Adapte ao hospital.', sugestoes: ['Analise o hospital e diga o que fazer']};
+  tema = {id: 'solucao', x};
+  return {texto: x.problema, partes: ind && ind.id !== 'saidas' ? [agora(q, ind.id)] : [], tabs: [['Causas comuns e o que analisar', ...tabCausa(x)], ['O que fazer', ...tabFazer(x)], ['Como medir', ...tabMedir(x)]], nota: 'Conhecimento geral de gestão. Adapte ao hospital.', fim: 'Pode continuar: "quais as causas?", "quem participa?", "como medir?".', sugestoes: ['Analise o hospital e diga o que fazer']};
 }
 const fichaEquipe = x => ({texto: x.funcao, partes: [['O que faz', x.o_que_faz], ['Quando acionar', x.quando_acionar], ['Indicadores', x.indicadores + '.'], ['Dimensionamento', x.dimensionamento]], nota: 'Confira a norma vigente antes de usar o dimensionamento.'});
 

@@ -33,12 +33,20 @@ problema. Também calcula escala, fila e leitos, compara valores de exame e anal
 Para perguntar aos documentos, use palavras como diretriz, protocolo, norma, livro ou artigo: "o que a diretriz diz sobre
 sepse". A resposta traz trechos copiados, com fonte, ano, página e link. Os arquivos estão em [`biblioteca/`](biblioteca/README.md).
 
+## Conversa sobre tempo de espera
+
+No chat, pergunte "como diminuir o tempo de espera?" e continue sem repetir o assunto: "e no laranja?", "por que demora?",
+"à noite só tenho 1 médico", "chegam 6 por hora", "e com mais um médico?", "compare março e maio", "o que dizer ao paciente?".
+Os números saem de `fact_atendimento_ps`, que não tem hora de chegada, turno nem desistência: o chat avisa e não estima.
+Para calcular médicos, ele usa os números que você escrever. Continua respondendo por regras, sem IA.
+
 ## Arquivos
 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | Tela pronta, com os dados embutidos (gerada, não edite) |
 | `tela.html`, `saber.js`, `decisao.js` | Código da tela e da base de conhecimento |
+| `espera.js`, `teste_espera.js` | Conversa sobre tempo de espera e seu teste, comparado com SQL |
 | `biblioteca/`, `biblioteca.js` | 1.875 documentos em texto completo e a busca com citação |
 | `conhecimento/` | Base de conhecimento, tabelas oficiais e arquivo para IA |
 | `planilha_teste.xlsx` | 13 tabelas, painel com fórmulas e teste de relações |

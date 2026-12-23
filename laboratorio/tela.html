@@ -99,7 +99,7 @@ button.tab:hover{border-color:var(--serie)}
 .aviso{background:var(--aviso);padding:14px 18px;border-radius:8px;margin-top:18px}
 .ok{color:var(--ok);font-weight:650}.erro{color:var(--erro);font-weight:650}
 .titulo-chat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
-#chat{max-width:820px;margin:auto}
+#chat{max-width:1040px;margin:auto}
 #vazio{margin-top:26px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.chips .acao{text-align:left}
 #conversa{display:grid;gap:14px;margin-top:22px}
@@ -107,7 +107,12 @@ button.tab:hover{border-color:var(--serie)}
 .resp{background:var(--folha);border-radius:4px 18px 18px 18px;padding:18px 22px;min-width:0}
 .resp .frase{font-size:1.12rem;font-weight:650;line-height:1.4}.graf{margin:16px 0 0}.resp .rolar{margin-top:12px}.resp .sub{margin-top:10px}
 .parte{margin-top:16px}.parte h3{margin:0 0 2px;font-size:1rem}.resp details{margin-top:14px}.resp td{white-space:normal;vertical-align:top;min-width:96px}
-#f-chat{position:sticky;bottom:0;display:flex;gap:10px;padding:16px 0;margin-top:16px;background:var(--fundo)}
+.assunto-ini{background:var(--folha);border:1px solid var(--linha);border-radius:12px;padding:18px 22px;margin-bottom:22px}.assunto-ini h3{margin:0 0 4px;font-size:1.12rem}.assunto-ini p{margin:0}
+.resp>p,.resp .parte>p{max-width:76ch}.resp .fim{font-weight:650;margin-top:16px}#assunto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;flex:1 0 100%}#assunto[hidden]{display:none}
+/* tabelas da conversa: todas as linhas à vista, cabeçalho quebra linha */
+.resp .parte .rolar{max-height:none}.resp .parte th{white-space:normal;vertical-align:bottom}.resp .parte td{min-width:72px}.resp .parte td.curta{min-width:0}.resp .parte td.longa{min-width:210px}
+#assunto .acao{padding:5px 12px;font-size:.92rem}
+#f-chat{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;padding:16px 0;margin-top:16px;background:var(--fundo)}
 #pergunta{flex:1;min-width:0;min-height:50px;padding:8px 16px;border:1px solid var(--tinta2);border-radius:8px;background:var(--folha)}
 blockquote{margin:6px 0;padding-left:14px;border-left:3px solid var(--linha);max-width:75ch;overflow-wrap:anywhere}
 .cresce{flex:1 1 260px}.cresce input{min-height:46px;padding:6px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--folha);width:100%}
@@ -205,11 +210,12 @@ blockquote{margin:6px 0;padding-left:14px;border-left:3px solid var(--linha);max
     <div class="titulo-chat"><h2>Pergunte à base</h2><button class="acao" id="b-limpar" type="button" hidden>Limpar conversa</button></div>
     <p class="sub">Responde por regras, com os dados do hospital e a base de conhecimento. Ainda não usa inteligência artificial. Em emergência, ligue 192.</p>
     <p class="sub" id="sb-estado" role="status"></p>
-    <div id="vazio"><p>Comece por um exemplo:</p><div id="exemplos"></div></div>
+    <div id="vazio"><div class="assunto-ini"><h3>Conversar sobre o tempo de espera</h3><p>Veja a análise completa, conte como é no seu hospital e continue perguntando. Eu sigo no mesmo assunto.</p><div id="assunto-chips"></div></div><p>Ou comece por um exemplo:</p><div id="exemplos"></div></div>
     <div id="conversa" role="log" aria-live="polite" aria-label="Conversa"></div>
     <form id="f-chat" autocomplete="off">
+      <div id="assunto" role="status" hidden></div>
       <label for="pergunta" class="so-leitor">Sua pergunta</label>
-      <input id="pergunta" maxlength="300" placeholder="Ex.: tratamento da sepse">
+      <input id="pergunta" maxlength="300" placeholder="Ex.: como diminuir o tempo de espera">
       <button class="acao forte" type="submit">Perguntar</button>
     </form>
   </section>
@@ -263,8 +269,9 @@ function dica(e, texto) {
 }
 function tabela(cab, linhas) {
   const num = cab.map((_, j) => linhas.length > 0 && linhas.every(l => l[j] == null || typeof l[j] === 'number'));
+  const larga = cab.map((_, j) => { const m = Math.max(0, ...linhas.map(l => String(l[j] ?? '').length)); return m > 45 ? 'longa' : m < 4 ? 'curta' : ''; });
   return el('table', {}, el('thead', {}, el('tr', {}, ...cab.map((c, j) => el('th', {className: num[j] ? 'n' : '', scope: 'col'}, c)))),
-    el('tbody', {}, ...linhas.map(l => el('tr', {}, ...l.map((v, j) => el('td', {className: num[j] ? 'n' : ''}, v == null ? '' : String(v)))))));
+    el('tbody', {}, ...linhas.map(l => el('tr', {}, ...l.map((v, j) => el('td', {className: num[j] ? 'n' : larga[j]}, v == null ? '' : String(v)))))));
 }
 const verTabela = (cab, linhas) => el('details', {}, el('summary', {}, 'Ver em tabela'), el('div', {className: 'rolar'}, tabela(cab, linhas)));
 
@@ -621,6 +628,7 @@ const DNOME = {unidade: 'unidade', mes: 'mês', convenio: 'convênio', risco: 'r
 const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const FORA = /\b(sexo|homens|mulheres|faixa|idade|idosos|criancas|medicos?|receitas?|faturamento|glosas?|lucro|margem|funcionarios?|enfermeir\w+|pessoal|folha|salarios?|energia|agua|aluguel|hora|turno|semana|ontem|hoje|amanha|previsao|prever|vai ser)\b/;
 const VOCAB = ('ocupacao permanencia mortalidade reinternacao reinternacoes internacao internacoes custo custos paciente pacientes media medio medica medico medicos unidade unidades convenio convenios ' +
+  'segunda terca quarta quinta sexta sabado domingo madrugada recepcao triagem laudo laudos chegam chegarem esperam esperaram desistem embora reclamam contratar gastar primeiro primeira ' +
   'saidas altas obitos cirurgias cirurgia cirurgica canceladas espera atendimento atendimentos socorro pronto estoque ruptura falta faltou consumo consumiu perdas cobertura risco itens material medicamento ' +
   'adulto neonatal clinica maternidade operadora particular evolucao mensal compare comparar maior menor trimestre semestre primeiro segundo terceiro ultimo periodo tabelas conexoes testes ajuda aguda agudo leitos quantos quantas ' + MESES.join(' ')).split(' ');
 function distancia(a, b) {
@@ -736,13 +744,17 @@ function preencher(caixa, r) {
   for (const [t, ...ps] of r.partes || []) caixa.append(el('div', {className: 'parte'}, el('h3', {}, t), ...ps.filter(Boolean).map(p => el('p', {}, p))));
   if (r.graf) { const g = el('div', {className: 'graf'}); caixa.append(g); g.redesenhar = () => barras(g, r.graf.itens, r.graf.fmt, r.graf.cab); g.redesenhar(); }
   if (r.tab) caixa.append(el('div', {className: 'rolar'}, tabela(...r.tab)));
+  for (const [t, cab, ls] of r.tabs || []) caixa.append(el('div', {className: 'parte'}, el('h3', {}, t), el('div', {className: 'rolar', tabIndex: 0, role: 'region', ariaLabel: t}, tabela(cab, ls))));
   for (const [t, cab, ls] of r.extras || []) caixa.append(el('details', {}, el('summary', {}, t), el('div', {className: 'rolar'}, tabela(cab, ls))));
   for (const f of r.fontes || []) caixa.append(fonteB(f));
   if (r.nota) caixa.append(el('p', {className: 'sub'}, r.nota));
+  if (r.fim) caixa.append(el('p', {className: 'fim'}, r.fim));
   if (r.sugestoes && r.sugestoes.length) caixa.append(chips(r.sugestoes));
 }
 function responderTudo(t) {
-  const b = pedirBiblioteca(t); if (b) return b; const s = saber(t); if (s) return s; const r = responder(t);
+  const b = pedirBiblioteca(t); if (b) return b; const c = conversar(t); if (c) return c;
+  const antes = tema; tema = null; const s = saber(t); if (s) return s; const r = responder(t);
+  if (antes && /^Não entendi/.test(r.texto)) { tema = antes; if (antes.id === 'espera') return espMenu('Não entendi essa parte sobre a espera. Tente de outro jeito:'); }
   /* o que as regras não entendem ainda pode estar em um documento */
   return /^Não entendi/.test(r.texto) && termosB(t).length ? {busca: {q: t.replace(/[?!.]+$/, '').toLowerCase(), minimo: .75, senao: r}} : r;
 }
@@ -755,18 +767,18 @@ function perguntar(texto, rola = true) {
     baixar(r.baixar).then(() => preencher(caixa, responderTudo(t)), e => preencher(caixa, {texto: `Não consegui consultar: ${e.message}.`}));
   } else if (r.busca) { preencher(caixa, {texto: 'Procurando na biblioteca…'}); responderBusca(r.busca).then(x => preencher(caixa, x), e => preencher(caixa, r.busca.senao || {texto: `Não consegui abrir a biblioteca: ${e.message}.`})); }
   else preencher(caixa, r);
-  perguntas.push(t); if (rola) { guardar(); eu.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
+  mostrarTema(); perguntas.push(t); if (rola) { guardar(); eu.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 }
 const chips = xs => el('div', {className: 'chips'}, ...xs.map(x => el('button', {type: 'button', className: 'acao', onclick: () => perguntar(x)}, x)));
 const redesenharChat = () => { if (!$('chat').hidden) document.querySelectorAll('#conversa .graf').forEach(g => g.redesenhar()); };
 function abrirChat() {
   redesenharChat();
-  if (reaberto) return; reaberto = true; $('exemplos').replaceChildren(chips(EXEMPLOS));
+  if (reaberto) return; reaberto = true; $('exemplos').replaceChildren(chips(EXEMPLOS)); $('assunto-chips').replaceChildren(chips(['Como diminuir o tempo de espera?', 'Por que a espera demora?', 'Espera por dia da semana', 'Chegam 12 por hora, 15 minutos cada, 3 médicos']));
   let a = []; try { a = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { /* começa vazio */ }
   if (Array.isArray(a)) a.filter(x => typeof x === 'string').forEach(x => perguntar(x, false));
 }
 $('f-chat').onsubmit = e => { e.preventDefault(); perguntar($('pergunta').value); $('pergunta').value = ''; };
-$('b-limpar').onclick = () => { perguntas = []; ctx = null; guardar(); $('conversa').replaceChildren(); $('vazio').hidden = false; $('b-limpar').hidden = true; $('pergunta').focus(); };
+$('b-limpar').onclick = () => { perguntas = []; ctx = null; tema = null; mostrarTema(); guardar(); $('conversa').replaceChildren(); $('vazio').hidden = false; $('b-limpar').hidden = true; $('pergunta').focus(); };
 
 /* tabelas e ligações lidas dos arquivos do repositório */
 let BASE = CARGA.dados, fonteBase = 'cópia embutida na página';
